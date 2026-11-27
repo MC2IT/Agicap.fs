@@ -46,5 +46,9 @@
 		<Compile Include="PaginatedList.fs" />
 		<Compile Include="PaymentMethod.fs" />
 		<Compile Include="SynchronizationIdentifier.fs" />
+
+		<!-- <Compile Include="Authentication/AccessToken.fs" /> -->
+		<Compile Include="Authentication/BadRequest.fs" />
+		<Compile Include="Authentication/Scopes.fs" />
 	</ItemGroup>
 </Project>
