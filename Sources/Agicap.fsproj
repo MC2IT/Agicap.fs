@@ -42,6 +42,7 @@
 		<Compile Include="CursorPaginatedList.fs" />
 		<Compile Include="HttpResponseException.fs" />
 		<Compile Include="ImportedEntry.fs" />
+		<Compile Include="NotImportedEntry.fs" />
 		<Compile Include="PaginatedList.fs" />
 		<Compile Include="PaymentMethod.fs" />
 		<Compile Include="SynchronizationIdentifier.fs" />

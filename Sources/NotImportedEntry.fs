@@ -1,24 +1,7 @@
 namespace Mc2it.Agicap
 
+open System
 open System.Text.Json.Serialization
-
-/// Identifies a journal entry that was not imported in the client accounting system.
-type NotImportedEntry: ImportedEntry {
-
-  /// The errors preventing the journal entry from being imported.
-  public List<NotImportedEntryError> Errors { get; set; } = []
-}
-
-/// Describes an import error for a journal entry.
-type NotImportedEntryError {
-
-  /// A message describing the error.
-  [<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
-  public string? ErrorMessage { get; set; }
-
-  /// The error type.
-  public string ErrorType { get; set; } = NotImportedEntryErrorTypes.Other
-}
 
 /// Provides the error types for a journal entry error.
 module NotImportedEntryErrorTypes =
@@ -54,3 +37,24 @@ module NotImportedEntryErrorTypes =
   /// The VAT account is unknown.
   [<Literal>]
   let UnknownVatAccount = "UNKNOWN_VAT_ACCOUNT"
+
+/// Describes an import error for a journal entry.
+type NotImportedEntryError = {
+
+  /// A message describing the error.
+  [<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
+  ErrorMessage: string option
+
+  /// The error type.
+  ErrorType: string
+}
+
+/// Identifies a journal entry that was not imported in the client accounting system.
+type NotImportedEntry = {
+
+  /// A unique identifier from Agicap.
+  EntryAgicapUniqueId: Guid
+
+  /// The errors preventing the journal entry from being imported.
+  Errors: NotImportedEntryError list
+}
