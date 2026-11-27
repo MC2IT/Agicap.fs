@@ -38,6 +38,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Include="ImportedEntry.fs" />
+		<Compile Include="PaymentMethod.fs" />
+		<Compile Include="ProblemDetails.fs" />
 		<Compile Include="SynchronizationIdentifier.fs" />
 	</ItemGroup>
 </Project>

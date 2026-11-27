@@ -6,7 +6,7 @@ open System
 open System.IO
 open System.Text.Json
 
-/// Tests the features of the `SynchronizationIdentifier` class.
+/// Tests the features of the `SynchronizationIdentifier` record.
 [<TestClass>]
 type SynchronizationIdentifierTests() =
 
