@@ -38,9 +38,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Include="ProblemDetails.fs" />
+		<Compile Include="HttpResponseException.fs" />
 		<Compile Include="ImportedEntry.fs" />
 		<Compile Include="PaymentMethod.fs" />
-		<Compile Include="ProblemDetails.fs" />
 		<Compile Include="SynchronizationIdentifier.fs" />
 	</ItemGroup>
 </Project>
