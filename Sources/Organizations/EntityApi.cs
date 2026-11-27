@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.Organizations;
+namespace Mc2it.Agicap.Organizations
 
 /// Manages the entities of the organization with the specified identifier.
 /// <param name="client">The Agicap API client.</param>
