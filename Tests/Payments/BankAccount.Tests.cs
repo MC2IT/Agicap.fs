@@ -26,7 +26,7 @@ type BankAccountTests() =
 	}
 
 	[<TestMethod>]
-	public void ToJson() {
+	member _.ToJson() =
 		let bankAccount = new BankAccount {
 			BankName = "My Bank",
 			Bic = "BNPAFRPPXXX",
@@ -35,9 +35,9 @@ type BankAccountTests() =
 		};
 
 		let json = JsonSerializer.Serialize(bankAccount, JsonSerializerOptions.Web);
-		json.ShouldContain("\"bankName\":\"My Bank\"");
-		json.ShouldContain("\"identifier\":\"FR7630006000011234567890189\"");
-		json.ShouldNotContain("\"intermediaryBankBic\"");
-		json.ShouldNotContain("\"localClearingCode\"");
+		json |> Should.containString "\"bankName\":\"My Bank\"");
+		json |> Should.containString "\"identifier\":\"FR7630006000011234567890189\"");
+		json |> Should.notContainString "\"intermediaryBankBic\"");
+		json |> Should.notContainString "\"localClearingCode\"");
 	}
 }

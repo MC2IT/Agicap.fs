@@ -1,8 +1,8 @@
-namespace Mc2it.Agicap.ChartOfAccounts;
+namespace Mc2it.Agicap.ChartOfAccounts
 
 /// Tests the features of the `AccountingAccountApi` class.
 /// <param name="testContext">The test context.</param>
-[TestClass, CICondition(ConditionMode.Exclude)]
+[<TestClass; CICondition(ConditionMode.Exclude)>]
 type AccountingAccountApiTests(TestContext testContext) {
 
 	/// The client used to query the Agicap API.

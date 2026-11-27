@@ -6,7 +6,7 @@ open System.Text.Json.Serialization
 type Contact {
 
 	/// The mail address.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? Email { get; set; }
 
 	/// Value indicating whether this contact is empty.
@@ -18,14 +18,14 @@ type Contact {
 		string.IsNullOrWhiteSpace(Role);
 
 	/// The full name.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? Name { get; set; }
 
 	/// The phone number.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? Phone { get; set; }
 
 	/// The role within the supplier organization.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? Role { get; set; }
 }

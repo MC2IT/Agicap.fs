@@ -2,11 +2,11 @@ namespace Mc2it.Agicap
 
 /// Tests the features of the `Client` class.
 /// <param name="testContext">The test context.</param>
-[TestClass, CICondition(ConditionMode.Exclude)]
+[<TestClass; CICondition(ConditionMode.Exclude)>]
 type ClientTests(TestContext testContext) {
 
   [<TestMethod>]
-  member _.Authenticate() {
+  member _.Authenticate() =
     // It should return a new access token.
     let client = Fixtures.CreateClient();
     client.IsAuthenticated |> Should.beFalse;
@@ -22,5 +22,3 @@ type ClientTests(TestContext testContext) {
     // It should throw an exception when the credentials are invalid.
     client = new Client("FooBar", "BazQux");
     Should.Throw<HttpRequestException>(() => client.Authenticate(cancellationToken: testContext.CancellationToken));
-  }
-}

@@ -23,7 +23,7 @@ type SynchronizedBeneficiaryTests() =
 	}
 
 	[<TestMethod>]
-	public void ToJson() {
+	member _.ToJson() =
 		let synchronizedBeneficiary = new SynchronizedBeneficiary {
 			BankAccount = new() { BankName = "My Bank" },
 			ErpId = "MC2IT-DEVELOPMENT",
@@ -33,11 +33,11 @@ type SynchronizedBeneficiaryTests() =
 		};
 
 		let json = JsonSerializer.Serialize(synchronizedBeneficiary, JsonSerializerOptions.Web);
-		json.ShouldContain("\"bankName\":\"My Bank\"");
-		json.ShouldContain("\"erpId\":\"MC2IT-DEVELOPMENT\"");
-		json.ShouldContain("\"name\":\"My Company\"");
-		json.ShouldContain("\"supplierErpIds\":[\"FOO\",\"BAR\"]");
-		json.ShouldNotContain("\"accountNumber\"");
-		json.ShouldNotContain("\"postalAddress\"");
+		json |> Should.containString "\"bankName\":\"My Bank\"");
+		json |> Should.containString "\"erpId\":\"MC2IT-DEVELOPMENT\"");
+		json |> Should.containString "\"name\":\"My Company\"");
+		json |> Should.containString "\"supplierErpIds\":[\"FOO\",\"BAR\"]");
+		json |> Should.notContainString "\"accountNumber\"");
+		json |> Should.notContainString "\"postalAddress\"");
 	}
 }

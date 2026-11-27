@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.Payments;
 
 /// Tests the features of the `BeneficiarySynchronizationApi` class.
 /// <param name="testContext">The test context.</param>
-[TestClass, CICondition(ConditionMode.Exclude)]
+[<TestClass; CICondition(ConditionMode.Exclude)>]
 type BeneficiarySynchronizationApiTests(TestContext testContext) {
 
 	/// The client used to query the Agicap API.

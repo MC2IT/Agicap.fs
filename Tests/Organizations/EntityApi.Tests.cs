@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.Organizations
 
 /// Tests the features of the `EntityApi` class.
 /// <param name="testContext">The test context.</param>
-[TestClass, CICondition(ConditionMode.Exclude)]
+[<TestClass; CICondition(ConditionMode.Exclude)>]
 type EntityApiTests(TestContext testContext) {
 
 	/// The client used to query the Agicap API.

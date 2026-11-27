@@ -22,17 +22,17 @@ type PostalAddress {
 		string.IsNullOrWhiteSpace(ZipCode);
 
 	/// The address number.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? Number { get; set; }
 
 	/// The state in which the beneficiary is located.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? State { get; set; }
 
 	/// The street name.
 	public string StreetName { get; set; } = "";
 
 	/// The postal code of the beneficiary location.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? ZipCode { get; set; }
 }

@@ -1,6 +1,6 @@
 namespace Mc2it.Agicap.Payments;
 
-using System.Net.Http.Json;
+using System.Net.Http.Json
 
 /// Manages the sychronization of beneficiaries of the entity with the specified identifier.
 /// <param name="client">The Agicap API client.</param>

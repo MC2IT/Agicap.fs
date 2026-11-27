@@ -24,15 +24,15 @@ type BankJournalExportTests() =
 type BankJournalExportCountsTests() =
 
 	[<TestMethod>]
-	public void ToJson() {
+	member _.ToJson() =
 		let exportCounts = new BankJournalExportCounts {
 			CurrentBankJournalEntriesCountInYear = 666,
 			CurrentBankJournalsCountInYear = 123
 		};
 
 		let json = JsonSerializer.Serialize(exportCounts, JsonSerializerOptions.Web);
-		json.ShouldContain("\"currentBankJournalEntriesCountInYear\":666");
-		json.ShouldContain("\"currentBankJournalsCountInYear\":123");
+		json |> Should.containString "\"currentBankJournalEntriesCountInYear\":666");
+		json |> Should.containString "\"currentBankJournalsCountInYear\":123");
 	}
 }
 

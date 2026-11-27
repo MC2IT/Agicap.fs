@@ -26,7 +26,7 @@ type LegalAddressTests() =
 	}
 
 	[<TestMethod>]
-	public void ToJson() {
+	member _.ToJson() =
 		let postalAddress = new LegalAddress {
 			City = "Paris",
 			Country = "FR",
@@ -35,9 +35,9 @@ type LegalAddressTests() =
 		};
 
 		let json = JsonSerializer.Serialize(postalAddress, JsonSerializerOptions.Web);
-		json.ShouldContain("\"city\":\"Paris\"");
-		json.ShouldContain("\"postalCode\":\"75000\"");
-		json.ShouldNotContain("\"number\"");
-		json.ShouldNotContain("\"state\"");
+		json |> Should.containString "\"city\":\"Paris\"");
+		json |> Should.containString "\"postalCode\":\"75000\"");
+		json |> Should.notContainString "\"number\"");
+		json |> Should.notContainString "\"state\"");
 	}
 }

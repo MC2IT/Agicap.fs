@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal;
 
 /// Tests the features of the `ExportApi` class.
 /// <param name="testContext">The test context.</param>
-[TestClass, CICondition(ConditionMode.Exclude)]
+[<TestClass; CICondition(ConditionMode.Exclude)>]
 type ExportApiTests(TestContext testContext) {
 
 	/// The client used to query the Agicap API.

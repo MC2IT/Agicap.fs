@@ -24,12 +24,12 @@ type BeneficiaryTests() =
 	}
 
 	[<TestMethod>]
-	public void ToJson() {
+	member _.ToJson() =
 		let beneficiary = new Beneficiary { Name = "My Company", PostalAddress = new() };
 		let json = JsonSerializer.Serialize(beneficiary, JsonSerializerOptions.Web);
-		json.ShouldContain("\"name\":\"My Company\"");
-		json.ShouldNotContain("\"bankAccount\"");
-		json.ShouldNotContain("\"id\"");
-		json.ShouldNotContain("\"postalAddress\"");
+		json |> Should.containString "\"name\":\"My Company\"");
+		json |> Should.notContainString "\"bankAccount\"");
+		json |> Should.notContainString "\"id\"");
+		json |> Should.notContainString "\"postalAddress\"");
 	}
 }

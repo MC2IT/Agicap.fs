@@ -4,7 +4,7 @@ open Mc2it.Agicap.Authentication
 using System.Collections.Specialized;
 using System.Globalization;
 using System.Net;
-using System.Net.Http.Json;
+using System.Net.Http.Json
 using System.Web;
 
 /// Retrieves and manages Agicap data with HTTP requests.

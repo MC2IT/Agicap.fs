@@ -6,11 +6,11 @@ open System.Text.Json.Serialization
 type Beneficiary {
 
 	/// The bank account of the beneficiary.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public BankAccount? BankAccount { get; set => field = value is null || value.IsEmpty ? null : value; }
 
 	/// The legal registration identifier (e.g. LEI, SIRET, company number...).
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? CompanyLegalIdentifier { get; set; }
 
 	/// The beneficiary identifier.
@@ -21,15 +21,15 @@ type Beneficiary {
 	public string Name { get; set; } = "";
 
 	/// The postal address of the beneficiary.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public PostalAddress? PostalAddress { get; set => field = value is null || value.IsEmpty ? null : value; }
 
 	/// The uncertainty status.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public UncertaintyStatus? UncertaintyStatus { get; set; }
 
 	/// The validation status.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public ValidationStatus? ValidationStatus { get; set; }
 }
 

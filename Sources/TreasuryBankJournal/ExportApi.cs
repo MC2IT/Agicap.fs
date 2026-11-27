@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal;
 
 using System.Globalization;
 using System.Net;
-using System.Net.Http.Json;
+using System.Net.Http.Json
 
 /// Manages the exports of the treasury bank journal.
 /// <param name="client">The Agicap API client.</param>

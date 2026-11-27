@@ -51,6 +51,10 @@
 		<Compile Include="Authentication/BadRequest.fs" />
 		<Compile Include="Authentication/Scopes.fs" />
 
+		<Compile Include="ChartOfAccounts/AccountingAccount.fs" />
+		<Compile Include="ChartOfAccounts/ImportResponse.fs" />
+		<Compile Include="ChartOfAccounts/ThirdParty.fs" />
+
 		<Compile Include="Organizations/Entity.fs" />
 		<Compile Include="Organizations/Organization.fs" />
 	</ItemGroup>
