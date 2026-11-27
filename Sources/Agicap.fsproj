@@ -50,5 +50,8 @@
 		<Compile Include="Authentication/AccessToken.fs" />
 		<Compile Include="Authentication/BadRequest.fs" />
 		<Compile Include="Authentication/Scopes.fs" />
+
+		<Compile Include="Organizations/Entity.fs" />
+		<Compile Include="Organizations/Organization.fs" />
 	</ItemGroup>
 </Project>

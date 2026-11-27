@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.Organizations;
+namespace Mc2it.Agicap.Organizations
 
 /// Tests the features of the `EntityApi` class.
 /// <param name="testContext">The test context.</param>
