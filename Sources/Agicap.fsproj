@@ -38,6 +38,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- <Compile Include="TODO.fs" /> -->
+		<Compile Include="SynchronizationIdentifier.fs" />
 	</ItemGroup>
 </Project>
