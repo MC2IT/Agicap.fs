@@ -1,25 +1,26 @@
 namespace Mc2it.Agicap
 
+open System
+
 /// The cursor current state as returned after a query.
 type Cursor = {
 
   /// The export date in UTC of the newest returned bank journal export.
-  public DateTime? After { get; set; }
+  After: DateTime option
 
   /// The export date in UTC of the oldest returned bank journal export.
-  public DateTime? Before { get; set; }
+  Before: DateTime option
 
   /// The number of exported bank journals returned.
-  public int Size { get; set; }
+  Size: int
 }
 
 /// Represents a strongly typed list of objects, with a cursor allowing access to the next/previous page of results.
-/// <typeparam name="T">The type of items in the list.</typeparam>
-type CursorPaginatedList<T> {
+type CursorPaginatedList<'T> = {
 
   /// The cursor current state as returned after a query.
-  public Cursor Cursor { get; set; } = new();
+  Cursor: Cursor
 
   /// The list items.
-  public List<T> Items { get; set; } = [];
+  Items: 'T list
 }

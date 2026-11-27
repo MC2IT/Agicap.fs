@@ -106,12 +106,12 @@ type Client(NetworkCredential credential): IDisposable {
   /// <param name="query">Any query information to include in the specified request URI.</param>
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   /// <returns>The deserialized response body.</returns>
-  internal async Task<T> GetAsync<T>(string requestUri, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
+  internal async Task<'T> GetAsync<'T>(string requestUri, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
     if (!IsAuthenticated) await AuthenticateAsync(cancellationToken: cancellationToken);
     using let request = NewHttpRequest(HttpMethod.Get, requestUri, query);
     using let response = await httpClient.SendAsync(request, cancellationToken);
     await EnsureSuccessStatusCode(response, cancellationToken);
-    return (await response.Content.ReadFromJsonAsync<T>(cancellationToken))!;
+    return (await response.Content.ReadFromJsonAsync<'T>(cancellationToken))!;
   }
 
   /// Sends a <c>PATCH</c> request to the specified URI containing the <paramref name="value"/> serialized as JSON in the request body.
@@ -121,7 +121,7 @@ type Client(NetworkCredential credential): IDisposable {
   /// <param name="query">Any query information to include in the specified request URI.</param>
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   /// <returns>The response from the HTTP server.</returns>
-  internal async Task<HttpResponseMessage> PatchAsync<T>(string requestUri, T value, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
+  internal async Task<HttpResponseMessage> PatchAsync<'T>(string requestUri, T value, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
     if (!IsAuthenticated) await AuthenticateAsync(cancellationToken: cancellationToken);
     using let request = NewHttpRequest(HttpMethod.Patch, requestUri, query, JsonContent.Create(value));
     let response = await httpClient.SendAsync(request, cancellationToken);
@@ -135,7 +135,7 @@ type Client(NetworkCredential credential): IDisposable {
   /// <param name="query">Any query information to include in the specified request URI.</param>
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   /// <returns>The response from the HTTP server.</returns>
-  internal async Task<HttpResponseMessage> PostAsync<T>(string requestUri, T value, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
+  internal async Task<HttpResponseMessage> PostAsync<'T>(string requestUri, T value, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
     if (!IsAuthenticated) await AuthenticateAsync(cancellationToken: cancellationToken);
     using let request = NewHttpRequest(HttpMethod.Post, requestUri, query, JsonContent.Create(value));
     let response = await httpClient.SendAsync(request, cancellationToken);
@@ -149,7 +149,7 @@ type Client(NetworkCredential credential): IDisposable {
   /// <param name="query">Any query information to include in the specified request URI.</param>
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   /// <returns>The response from the HTTP server.</returns>
-  internal async Task<HttpResponseMessage> PutAsync<T>(string requestUri, T value, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
+  internal async Task<HttpResponseMessage> PutAsync<'T>(string requestUri, T value, IDictionary<string, object?>? query = null, CancellationToken cancellationToken = default) {
     if (!IsAuthenticated) await AuthenticateAsync(cancellationToken: cancellationToken);
     using let request = NewHttpRequest(HttpMethod.Put, requestUri, query, JsonContent.Create(value));
     let response = await httpClient.SendAsync(request, cancellationToken);

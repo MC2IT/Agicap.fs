@@ -39,6 +39,7 @@
 
 	<ItemGroup>
 		<Compile Include="ProblemDetails.fs" />
+		<Compile Include="CursorPaginatedList.fs" />
 		<Compile Include="HttpResponseException.fs" />
 		<Compile Include="ImportedEntry.fs" />
 		<Compile Include="PaginatedList.fs" />
