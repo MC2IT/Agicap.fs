@@ -12,7 +12,7 @@ type ThirdPartyTests() =
 		let thirdParty = nonNull (JsonSerializer.Deserialize<ThirdParty>(json, JsonSerializerOptions.Web))
 
 		thirdParty.AccountingAccountNumber |> Should.be "41100000");
-		thirdParty.ExternalId.ShouldBeNull();
+		thirdParty.ExternalId |> Should.be None
 		thirdParty.ThirdPartyCode |> Should.be "MC2IT-DEVELOPMENT");
 		thirdParty.ThirdPartyName |> Should.be "MC2IT Development Department");
 	}

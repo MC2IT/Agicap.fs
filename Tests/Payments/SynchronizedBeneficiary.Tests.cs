@@ -15,11 +15,11 @@ type SynchronizedBeneficiaryTests() =
 		synchronizedBeneficiary.BankCountry |> Should.be "FR");
 		synchronizedBeneficiary.BankIdentifier |> Should.be "BNPAFRPPXXX");
 		synchronizedBeneficiary.BankName |> Should.be "My Bank");
-		synchronizedBeneficiary.CompanyLegalId.ShouldBeNull();
+		synchronizedBeneficiary.CompanyLegalId |> Should.be None
 		synchronizedBeneficiary.ErpId |> Should.be "MC2IT-DEVELOPMENT");
 		synchronizedBeneficiary.Name |> Should.be "My Company");
 		synchronizedBeneficiary.PostalAddress?.Country |> Should.be "FR");
-		synchronizedBeneficiary.SupplierErpIds.ShouldBeNull();
+		synchronizedBeneficiary.SupplierErpIds |> Should.be None
 	}
 
 	[<TestMethod>]

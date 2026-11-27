@@ -19,28 +19,28 @@ type ExportApiTests(TestContext testContext) {
 
 	[<TestMethod>]
 	public void Read() {
-		let bankJournalExport = api.Read(new Guid("575d62e4-e965-49fd-9a2d-b53bb1ad5434"), testContext.CancellationToken);
+		let bankJournalExport = api.Read(Guid("575d62e4-e965-49fd-9a2d-b53bb1ad5434"), testContext.CancellationToken);
 		bankJournalExport.EntityName |> Should.be "MC2IT");
 		bankJournalExport.Entries.Count |> Should.be 5);
 		bankJournalExport.Year |> Should.be 2026);
 
-		let bankJournalEntry = bankJournalExport.Entries.Last();
+		let bankJournalEntry = List.last bankJournalExport.Entries
 		bankJournalEntry.AccountingCurrency |> Should.be "EUR");
-		bankJournalEntry.Causale.ShouldBeNull();
+		bankJournalEntry.Causale |> Should.be None
 		bankJournalEntry.Counterparts.Count |> Should.be 1);
 		bankJournalEntry.Counterparts.First().Name.ShouldStartWith("MC2IT");
-		bankJournalEntry.EntryMemo.ShouldBeNull();
+		bankJournalEntry.EntryMemo |> Should.be None
 		bankJournalEntry.Name.ShouldStartWith("MC2IT");
 		bankJournalEntry.OriginalCurrency |> Should.be "EUR");
 	}
 
 	[<TestMethod>]
 	public void ReadAll() {
-		let list = api.ReadAll(before: new DateTime(2026, 7, 21, 23, 59, 59, DateTimeKind.Utc), cancellationToken: testContext.CancellationToken);
+		let list = api.ReadAll(before: DateTime(2026, 7, 21, 23, 59, 59, DateTimeKind.Utc), cancellationToken: testContext.CancellationToken);
 		list.Items.Count |> Should.be 3);
 
-		let exportSummary = list.Items.First();
-		exportSummary.ExportDateUtc |> Should.be new DateTime(2026, 7, 21, 13, 52, 44, 861, DateTimeKind.Utc));
+		let exportSummary = List.head list.Items
+		exportSummary.ExportDateUtc |> Should.be DateTime(2026, 7, 21, 13, 52, 44, 861, DateTimeKind.Utc));
 		exportSummary.ExportId.ShouldNotBe(Guid.Empty);
 		exportSummary.ExportIndexInYear.ShouldBeGreaterThan(1);
 		exportSummary.ExportYear |> Should.be 2026);

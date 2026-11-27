@@ -32,15 +32,15 @@ type PaginatedListTests() =
   member _.FromJson() =
     let json = Path.Join(AppContext.BaseDirectory, "../Resources/PaginatedList.json") |> File.ReadAllText
     let list = nonNull (JsonSerializer.Deserialize<PaginatedList<Organization>>(json, JsonSerializerOptions.Web))
-    list.Items.Count |> Should.be 2
+    list.Items.Length |> Should.be 2
 
-    let firstItem = list.Items.First()
-    firstItem.Id |> Should.be new Guid("3ebb0163-6ac8-449d-a34b-496244f380a1"))
-    firstItem.Name |> Should.be "Company #1")
+    let firstItem = List.head list.Items
+    firstItem.Id |> Should.be (Guid "3ebb0163-6ac8-449d-a34b-496244f380a1")
+    firstItem.Name |> Should.be "Company #1"
 
-    let lastItem = list.Items.Last()
-    lastItem.Id |> Should.be new Guid("866faf6e-19c3-4131-97da-c50ff9a92961"))
-    lastItem.Name |> Should.be "Company #2")
+    let lastItem = List.last list.Items
+    lastItem.Id |> Should.be (Guid "866faf6e-19c3-4131-97da-c50ff9a92961")
+    lastItem.Name |> Should.be "Company #2"
 
     let pagination = list.Pagination
     pagination.CurrentPageItemsCount |> Should.be 2

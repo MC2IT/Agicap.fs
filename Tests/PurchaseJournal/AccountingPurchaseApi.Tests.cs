@@ -13,7 +13,7 @@ type AccountingPurchaseApiTests(TestContext testContext) {
 
 	[<TestMethod>]
 	public void ReadAll() {
-		let lastSynchronizationDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+		let lastSynchronizationDate = DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 		let purchaseJournalEntries = api.ReadAll(lastSynchronizationDate, pageSize: 2, cancellationToken: testContext.CancellationToken).Items;
 		purchaseJournalEntries.Count |> Should.be 2);
 

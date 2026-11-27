@@ -21,15 +21,15 @@ type BeneficiarySynchronizationApiTests(TestContext testContext) {
 
 	[<TestMethod>]
 	public void Read() {
-		let syncId = new Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
+		let syncId = Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
 
 		let synchronization = api.Read(syncId, cancellationToken: testContext.CancellationToken);
-		synchronization.CreatedAt.Date |> Should.be new DateTime(2026, 8, 3, 0, 0, 0, DateTimeKind.Utc));
+		synchronization.CreatedAt.Date |> Should.be DateTime(2026, 8, 3, 0, 0, 0, DateTimeKind.Utc));
 		synchronization.Errors.Count |> Should.be 1);
 		synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
 		synchronization.SyncId |> Should.be syncId);
 
-		let error = synchronization.Errors.First();
+		let error = List.head synchronization.Errors
 		error.ErrorCode |> Should.be BeneficiarySynchronizationErrorCode.IncompletePostalAddress);
 		error.ErrorMessage.ShouldStartWith("The synchronization failed");
 		error.RowIndex |> Should.be 0);

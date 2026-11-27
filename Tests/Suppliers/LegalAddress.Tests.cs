@@ -19,9 +19,9 @@ type LegalAddressTests() =
 
 		postalAddress.City |> Should.be "Paris");
 		postalAddress.Country |> Should.be "FR");
-		postalAddress.Number.ShouldBeNull();
+		postalAddress.Number |> Should.be None
 		postalAddress.PostalCode |> Should.be "75000");
-		postalAddress.State.ShouldBeNull();
+		postalAddress.State |> Should.be None
 		postalAddress.StreetName |> Should.be "Rue de la Paix");
 	}
 

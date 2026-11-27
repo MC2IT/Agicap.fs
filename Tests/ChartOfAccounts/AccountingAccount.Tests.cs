@@ -14,9 +14,9 @@ type AccountingAccountTests() =
 		accountingAccount.AccountingAccountName |> Should.be "MC2IT Development Department");
 		accountingAccount.AccountingAccountNumber |> Should.be "99999999");
 		accountingAccount.AccountingAccountType |> Should.be AccountingAccountType.Other);
-		accountingAccount.ExternalId.ShouldBeNull();
-		accountingAccount.TaxKey.ShouldBeNull();
-		accountingAccount.VatRate.ShouldBeNull();
+		accountingAccount.ExternalId |> Should.be None
+		accountingAccount.TaxKey |> Should.be None
+		accountingAccount.VatRate |> Should.be None
 	}
 
 	[<TestMethod>]

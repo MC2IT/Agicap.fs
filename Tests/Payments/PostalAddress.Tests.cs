@@ -19,8 +19,8 @@ type PostalAddressTests() =
 
 		postalAddress.City |> Should.be "Paris");
 		postalAddress.Country |> Should.be "FR");
-		postalAddress.Number.ShouldBeNull();
-		postalAddress.State.ShouldBeNull();
+		postalAddress.Number |> Should.be None
+		postalAddress.State |> Should.be None
 		postalAddress.StreetName |> Should.be "Rue de la Paix");
 		postalAddress.ZipCode |> Should.be "75000");
 	}

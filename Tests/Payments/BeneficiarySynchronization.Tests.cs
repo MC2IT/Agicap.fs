@@ -8,7 +8,7 @@ type BeneficiarySynchronizationTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =
-		let date = new DateTime(2026, 8, 3, 8, 21, 47, DateTimeKind.Utc).Date;
+		let date = DateTime(2026, 8, 3, 8, 21, 47, DateTimeKind.Utc).Date;
 		let json = Path.Join(AppContext.BaseDirectory, "../Resources/Payments/BeneficiarySynchronization.json") |> File.ReadAllText
 		let synchronization = nonNull (JsonSerializer.Deserialize<BeneficiarySynchronization>(json, JsonSerializerOptions.Web))
 
@@ -16,7 +16,7 @@ type BeneficiarySynchronizationTests() =
 		synchronization.Errors.Count |> Should.be 1);
 		synchronization.FinishedAt?.Date |> Should.be date);
 		synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
-		synchronization.SyncId |> Should.be new Guid("3c648676-e07e-4aca-8e63-ce0802221b57"));
+		synchronization.SyncId |> Should.be (Guid "3c648676-e07e-4aca-8e63-ce0802221b57"));
 	}
 }
 

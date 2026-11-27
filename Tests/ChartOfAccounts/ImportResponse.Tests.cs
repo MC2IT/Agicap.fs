@@ -11,8 +11,8 @@ type ImportResponseTests() =
 		let json = Path.Join(AppContext.BaseDirectory, "../Resources/ChartOfAccounts/ImportResponse.json") |> File.ReadAllText
 		let importResponse = nonNull (JsonSerializer.Deserialize<ImportResponse>(json, JsonSerializerOptions.Web))
 
-		importResponse.FailureReason.ShouldBeNull();
-		importResponse.ImportDate |> Should.be new DateTime(2026, 8, 6, 8, 35, 21, DateTimeKind.Utc));
+		importResponse.FailureReason |> Should.be None
+		importResponse.ImportDate |> Should.be DateTime(2026, 8, 6, 8, 35, 21, DateTimeKind.Utc));
 		importResponse.ImportId.ShouldNotBe(Guid.Empty);
 		importResponse.ImportStatus |> Should.be ImportStatus.Done);
 		importResponse.ImportSummary.ShouldNotBeNull();

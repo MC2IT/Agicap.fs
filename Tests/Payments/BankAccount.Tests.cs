@@ -21,8 +21,8 @@ type BankAccountTests() =
 		bankAccount.Bic |> Should.be "BNPAFRPPXXX");
 		bankAccount.Country |> Should.be "FR");
 		bankAccount.Identifier |> Should.be "FR7630006000011234567890189");
-		bankAccount.IntermediaryBankBic.ShouldBeNull();
-		bankAccount.LocalClearingCode.ShouldBeNull();
+		bankAccount.IntermediaryBankBic |> Should.be None
+		bankAccount.LocalClearingCode |> Should.be None
 	}
 
 	[<TestMethod>]

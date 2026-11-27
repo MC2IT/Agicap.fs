@@ -22,9 +22,9 @@ type AccountingLineTests() =
 		accountingLine.Credit |> Should.be 0);
 		accountingLine.Currency |> Should.be "USD");
 		accountingLine.Debit |> Should.be 100);
-		accountingLine.LineItemId |> Should.be new Guid("a1b2c3d4-e5f6-7890-abcd-ef1234567890"));
-		accountingLine.TaxKey.ShouldBeNull();
-		accountingLine.ThirdPartyAccount.ShouldBeNull();
+		accountingLine.LineItemId |> Should.be (Guid "a1b2c3d4-e5f6-7890-abcd-ef1234567890"));
+		accountingLine.TaxKey |> Should.be None
+		accountingLine.ThirdPartyAccount |> Should.be None
 		accountingLine.Type |> Should.be "G");
 		accountingLine.VatAccountName |> Should.be "VAT 20%");
 	}
