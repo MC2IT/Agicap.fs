@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `ThirdParty` class.
 [<TestClass>]
-type ThirdPartyTests =
+type ThirdPartyTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `AccountingLine` class.
 [<TestClass>]
-type AccountingLineTests =
+type AccountingLineTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

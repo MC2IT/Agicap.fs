@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `BankAccount` class.
 [<TestClass>]
-type BankAccountTests =
+type BankAccountTests() =
 
 	[<TestMethod>]
 	public void IsEmpty() {

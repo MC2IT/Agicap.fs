@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `BankJournalEntry` class.
 [<TestClass>]
-type BankJournalEntryTests =
+type BankJournalEntryTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

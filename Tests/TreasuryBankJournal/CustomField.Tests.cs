@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `CustomField` class.
 [<TestClass>]
-type CustomFieldTests =
+type CustomFieldTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

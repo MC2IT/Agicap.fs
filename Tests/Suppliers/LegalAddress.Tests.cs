@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `LegalAddress` class.
 [<TestClass>]
-type LegalAddressTests =
+type LegalAddressTests() =
 
 	[<TestMethod>]
 	public void IsEmpty() {

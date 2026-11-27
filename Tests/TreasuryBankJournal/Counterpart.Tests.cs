@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `Counterpart` class.
 [<TestClass>]
-type CounterpartTests =
+type CounterpartTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

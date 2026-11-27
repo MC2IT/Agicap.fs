@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `Beneficiary` class.
 [<TestClass>]
-type BeneficiaryTests =
+type BeneficiaryTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

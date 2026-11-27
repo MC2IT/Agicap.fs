@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `Organization` class.
 [<TestClass>]
-type OrganizationTests =
+type OrganizationTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

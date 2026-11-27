@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `SynchronizedBeneficiary` class.
 [<TestClass>]
-type SynchronizedBeneficiaryTests =
+type SynchronizedBeneficiaryTests() =
 
 	[<TestMethod>]
 	public void FromBeneficiary() {

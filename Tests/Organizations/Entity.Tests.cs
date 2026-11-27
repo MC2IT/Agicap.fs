@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `Entity` class.
 [<TestClass>]
-type EntityTests =
+type EntityTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

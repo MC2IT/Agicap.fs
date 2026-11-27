@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `BankJournalExport` class.
 [<TestClass>]
-type BankJournalExportTests =
+type BankJournalExportTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =
@@ -21,7 +21,7 @@ type BankJournalExportTests =
 
 /// Tests the features of the `BankJournalExportCounts` class.
 [<TestClass>]
-type BankJournalExportCountsTests =
+type BankJournalExportCountsTests() =
 
 	[<TestMethod>]
 	public void ToJson() {
@@ -38,7 +38,7 @@ type BankJournalExportCountsTests =
 
 /// Tests the features of the `BankJournalExportSummary` class.
 [<TestClass>]
-type BankJournalExportSummaryTests =
+type BankJournalExportSummaryTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

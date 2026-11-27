@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `LinkedEntry` class.
 [<TestClass>]
-type LinkedEntryTests =
+type LinkedEntryTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

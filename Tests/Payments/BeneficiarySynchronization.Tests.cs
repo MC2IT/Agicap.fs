@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `BeneficiarySynchronization` class.
 [<TestClass>]
-type BeneficiarySynchronizationTests =
+type BeneficiarySynchronizationTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =
@@ -22,7 +22,7 @@ type BeneficiarySynchronizationTests =
 
 /// Tests the features of the `BeneficiarySynchronizationError` class.
 [<TestClass>]
-type BeneficiarySynchronizationErrorTests =
+type BeneficiarySynchronizationErrorTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

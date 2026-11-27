@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `ImportResponse` class.
 [<TestClass>]
-type ImportResponseTests =
+type ImportResponseTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =

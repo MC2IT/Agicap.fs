@@ -4,7 +4,7 @@ open System.Text.Json
 
 /// Tests the features of the `Document` class.
 [<TestClass>]
-type DocumentTests =
+type DocumentTests() =
 
 	[<TestMethod>]
 	member _.FromJson() =
