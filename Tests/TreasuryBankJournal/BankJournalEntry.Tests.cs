@@ -1,0 +1,36 @@
+namespace Mc2it.Agicap.TreasuryBankJournal;
+
+open System.Text.Json
+
+/// Tests the features of the `BankJournalEntry` class.
+[<TestClass>]
+type BankJournalEntryTests =
+
+	[<TestMethod>]
+	member _.FromJson() =
+		let json = Path.Join(AppContext.BaseDirectory, "../Resources/TreasuryBankJournal/BankJournalEntry.json") |> File.ReadAllText
+		let bankJournalEntry = nonNull (JsonSerializer.Deserialize<BankJournalEntry>(json, JsonSerializerOptions.Web))
+
+		bankJournalEntry.AccountingAccountExternalId.ShouldBeNull();
+		bankJournalEntry.AccountingAccountNumber |> Should.be "201.01000");
+		bankJournalEntry.AccountingCurrency |> Should.be "USD");
+		bankJournalEntry.AgicapUniqueId |> Should.be new Guid("f7f7ed5c-943c-4385-aa8d-145fd76b2fa1"));
+		bankJournalEntry.BankAccountName |> Should.be "Cars bank account");
+		bankJournalEntry.Causale |> Should.be "RIBA");
+		bankJournalEntry.Counterparts.Count |> Should.be 2);
+		bankJournalEntry.CreditInAccountingCurrency |> Should.be 900_000);
+		bankJournalEntry.CreditInOriginalCurrency |> Should.be 1_000_000);
+		bankJournalEntry.DebitInAccountingCurrency.ShouldBeNull();
+		bankJournalEntry.DebitInOriginalCurrency.ShouldBeNull();
+		bankJournalEntry.EntryMemo.ShouldBeNull();
+		bankJournalEntry.ExchangeRate.ShouldBeNull();
+		bankJournalEntry.ExportEntryReference |> Should.be "0o00001l");
+		bankJournalEntry.IndexInExport |> Should.be 1);
+		bankJournalEntry.IndexInYear |> Should.be 57);
+		bankJournalEntry.JournalCode |> Should.be "SG1");
+		bankJournalEntry.Name |> Should.be "ACME Payment");
+		bankJournalEntry.OriginalCurrency |> Should.be "EUR");
+		bankJournalEntry.PaymentDate |> Should.be new DateTime(2024, 12, 24));
+		bankJournalEntry.Type |> Should.be BankJournalEntryType.BANK);
+	}
+}

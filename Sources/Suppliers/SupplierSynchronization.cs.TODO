@@ -1,0 +1,20 @@
+namespace Mc2it.Agicap.Suppliers;
+
+/// Represents a supplier synchronization report.
+type SupplierSynchronization {
+
+	/// The date and time the synchronization was started.
+	public DateTime CreatedAt { get; set; }
+
+	/// The list of synchronization errors.
+	public List<SupplierSynchronizationError> Errors { get; set; } = [];
+
+	/// The date and time the synchronization finished.
+	public DateTime? FinishedAt { get; set; }
+
+	/// The status of the synchronization.
+	public SupplierSynchronizationStatus Status { get; set; } = SupplierSynchronizationStatus.Running;
+
+	/// The identifier of the synchronization.
+	public Guid SyncId { get; set; }
+}

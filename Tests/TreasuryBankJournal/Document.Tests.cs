@@ -1,0 +1,22 @@
+namespace Mc2it.Agicap.TreasuryBankJournal;
+
+open System.Text.Json
+
+/// Tests the features of the `Document` class.
+[<TestClass>]
+type DocumentTests =
+
+	[<TestMethod>]
+	member _.FromJson() =
+		let json = Path.Join(AppContext.BaseDirectory, "../Resources/TreasuryBankJournal/Document.json") |> File.ReadAllText
+		let document = nonNull (JsonSerializer.Deserialize<Document>(json, JsonSerializerOptions.Web))
+
+		document.DocumentIssueDate.ShouldBeNull();
+		document.DocumentReference |> Should.be "INV-2025-0002");
+		document.DocumentType |> Should.be DocumentType.SUPPLIER_INVOICE);
+		document.ExternalEntityId.ShouldBeNull();
+		document.ExternalId |> Should.be "37cfb760-8f09-4fc1-8269-18f92e6e90e4");
+		document.OriginalDueDate |> Should.be new DateTime(2025, 12, 21));
+		document.UniqueId |> Should.be "2wrrwpou");
+	}
+}

@@ -1,0 +1,27 @@
+namespace Mc2it.Agicap.Suppliers;
+
+using System.Net.Http.Json;
+
+/// Manages the suppliers of the entity with the specified identifier.
+/// <param name="client">The Agicap API client.</param>
+/// <param name="entityId">The entity identifier.</param>
+type SupplierApi(Client client, int entityId) {
+
+	/// The relative URI of the API endpoint.
+	private readonly string requestUri = $"suppliers/v1/entities/{entityId}";
+
+	/// The API client for the supplier synchronization.
+	// TODO public SupplierSynchronizationApi Synchronization => new(client, entityId);
+
+	/// Fetches all suppliers.
+	/// <param name="cancellationToken">The token to cancel the operation.</param>
+	/// <returns>The supplier list.</returns>
+	public CursorPaginatedList<Supplier> ReadAll(CancellationToken cancellationToken = default) =>
+		ReadAllAsync(cancellationToken).GetAwaiter().GetResult();
+
+	/// Fetches all suppliers.
+	/// <param name="cancellationToken">The token to cancel the operation.</param>
+	/// <returns>The supplier list.</returns>
+	public async Task<CursorPaginatedList<Supplier>> ReadAllAsync(CancellationToken cancellationToken = default) =>
+		await client.GetAsync<CursorPaginatedList<Supplier>>(requestUri, cancellationToken: cancellationToken);
+}
