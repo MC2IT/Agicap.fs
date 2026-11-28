@@ -22,3 +22,11 @@ type OrganizationApi(client: Client) =
   /// Fetches the organization list.
   member this.ReadAll(?pageNumber: int, ?pageSize: int): Result<PaginatedList<Organization>, HttpRequestException> =
     this.ReadAllAsync(?pageNumber = pageNumber, ?pageSize = pageSize) |> Async.RunSynchronouslyImmediate
+
+/// Provides extension members the `Client` class.
+[<AutoOpen>]
+module OrganizationApi =
+  type Client with
+
+    /// Provides access to the organizations.
+    member this.Organizations = OrganizationApi this

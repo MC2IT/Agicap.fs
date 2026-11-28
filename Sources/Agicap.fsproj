@@ -50,6 +50,7 @@
 		<Compile Include="Authentication/AccessToken.fs" />
 		<Compile Include="Authentication/BadRequest.fs" />
 		<Compile Include="Authentication/Scopes.fs" />
+		<Compile Include="Client.fs" />
 
 		<Compile Include="ChartOfAccounts/AccountingAccount.fs" />
 		<Compile Include="ChartOfAccounts/ImportResponse.fs" />
@@ -59,7 +60,5 @@
 		<Compile Include="Organizations/EntityApi.fs" />
 		<Compile Include="Organizations/Organization.fs" />
 		<Compile Include="Organizations/OrganizationApi.fs" />
-
-		<Compile Include="Client.fs" />
 	</ItemGroup>
 </Project>

@@ -43,9 +43,6 @@ type Client(credential: NetworkCredential) =
   /// Value indicating whether this client is authenticated.
   member _.IsAuthenticated = not accessToken.HasExpired
 
-  /// Provides access to the organizations.
-  member this.Organizations = Organizations.OrganizationApi this
-
   /// Provides access to the payments.
   // public Payments.PaymentApi Payments => Api this
 
@@ -159,7 +156,6 @@ type Client(credential: NetworkCredential) =
   member private this.NewHttpRequest(method: HttpMethod, requestUri: string, ?query: IDictionary<string, string option>, ?content: HttpContent): HttpRequestMessage =
     let request = new HttpRequestMessage(method, Uri(this.BaseUrl, $"{requestUri}?{Client.NewQueryString(?parameters = query)}"))
     match content with None -> () | Some content -> request.Content <- content
-    if this.IsAuthenticated then request.Headers.Authorization <- Headers.AuthenticationHeaderValue("Bearer", accessToken.Value)
     request.Headers.Add("User-Agent", this.UserAgent)
     request
 
@@ -177,6 +173,7 @@ type Client(credential: NetworkCredential) =
   /// Returns the received HTTP response message.
   member private this.SendAsync(request: HttpRequestMessage): Async<Result<HttpResponseMessage, HttpRequestException>> = async {
     if not this.IsAuthenticated then do! this.AsyncAuthenticate() |> Async.ignore<Result<AccessToken, HttpRequestException>>
+    request.Headers.Authorization <- Headers.AuthenticationHeaderValue("Bearer", accessToken.Value)
 
     try
       let! cancellationToken = Async.CancellationToken
