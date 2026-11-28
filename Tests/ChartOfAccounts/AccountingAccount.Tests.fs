@@ -6,7 +6,7 @@ open System
 open System.IO
 open System.Text.Json
 
-/// Tests the features of the `AccountingAccount` class.
+/// Tests the features of the `AccountingAccount` record.
 [<TestClass>]
 type AccountingAccountTests() =
 

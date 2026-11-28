@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal
 
 open System.Text.Json
 
-/// Tests the features of the `BankJournalEntry` class.
+/// Tests the features of the `BankJournalEntry` record.
 [<TestClass>]
 type BankJournalEntryTests() =
 

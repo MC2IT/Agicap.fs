@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.Suppliers;
+namespace Mc2it.Agicap.Suppliers
 
 /// Represents a supplier synchronization report.
 type SupplierSynchronization {

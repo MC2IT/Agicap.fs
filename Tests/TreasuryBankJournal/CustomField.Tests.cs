@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal
 
 open System.Text.Json
 
-/// Tests the features of the `CustomField` class.
+/// Tests the features of the `CustomField` record.
 [<TestClass>]
 type CustomFieldTests() =
 

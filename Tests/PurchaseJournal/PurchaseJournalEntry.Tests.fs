@@ -8,7 +8,7 @@ open System.Globalization
 open System.IO
 open System.Text.Json
 
-/// Tests the features of the `PurchaseJournalEntry` class.
+/// Tests the features of the `PurchaseJournalEntry` record.
 [<TestClass>]
 type PurchaseJournalEntryTests() =
 

@@ -6,46 +6,46 @@ open System.Net
 [<TestClass; CICondition(ConditionMode.Exclude)>]
 type BeneficiaryApiTests() =
 
-	/// The client used to query the Agicap API.
-	private readonly BeneficiaryApi api = Fixtures.createClient().Payments.Beneficiaries Fixtures.EntityId
+  /// The client used to query the Agicap API.
+  private readonly BeneficiaryApi api = Fixtures.createClient().Payments.Beneficiaries Fixtures.EntityId
 
-	[<TestMethod>]
-	member _.CreateUpdateDelete() {
-		let beneficiary = new Beneficiary {
-			Name = "MC2IT Test Runner",
-			PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
-		};
+  [<TestMethod>]
+  member _.CreateUpdateDelete() {
+    let beneficiary = new Beneficiary {
+      Name = "MC2IT Test Runner",
+      PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
+    };
 
-		// It should create the specified beneficiary.
-		beneficiary.Id |> Should.be Guid.Empty);
-		api.Create(beneficiary)
-		beneficiary.Id |> Should.notBe(Guid.Empty);
+    // It should create the specified beneficiary.
+    beneficiary.Id |> Should.be Guid.Empty);
+    api.Create(beneficiary)
+    beneficiary.Id |> Should.notBe(Guid.Empty);
 
-		// It should throw an exception if the beneficiary already exists.
-		let exception = Should.Throw<HttpResponseException>(() => api.Create(beneficiary));
-		exception.StatusCode |> Should.be HttpStatusCode.Conflict);
-		exception.ProblemDetails?.Title?.ShouldMatch("beneficiary.*MC2IT.*exists");
+    // It should throw an exception if the beneficiary already exists.
+    let exception = Should.Throw<HttpResponseException>(() => api.Create(beneficiary));
+    exception.StatusCode |> Should.be HttpStatusCode.Conflict);
+    exception.ProblemDetails?.Title?.ShouldMatch("beneficiary.*MC2IT.*exists");
 
-		// It should update the specified beneficiary.
-		beneficiary.PostalAddress.Number = "29";
-		beneficiary.PostalAddress.ZipCode = "34690";
-		api.Update(beneficiary)
+    // It should update the specified beneficiary.
+    beneficiary.PostalAddress.Number = "29";
+    beneficiary.PostalAddress.ZipCode = "34690";
+    api.Update(beneficiary)
 
-		// It should delete the specified beneficiary.
-		api.Delete(beneficiary)
-	}
+    // It should delete the specified beneficiary.
+    api.Delete(beneficiary)
+  }
 
-	[<TestMethod; Ignore("This test requires an Agicap development environment.")>]
-	member _.DeleteAll() => Assert.Inconclusive();
+  [<TestMethod; Ignore("This test requires an Agicap development environment.")>]
+  member _.DeleteAll() => Assert.Inconclusive();
 
-	[<TestMethod>]
-	member _.ReadAll() =
-		let list = api.ReadAll();
-		list.Count.ShouldBeGreaterThan(1);
+  [<TestMethod>]
+  member _.ReadAll() =
+    let list = api.ReadAll();
+    list.Count.ShouldBeGreaterThan(1);
 
-		let beneficiary = list.Single(item => item.Name.StartsWith("Agicap", StringComparison.InvariantCultureIgnoreCase));
-		beneficiary.PostalAddress |> Should.notBeNull();
-		beneficiary.PostalAddress.City |> Should.be "Lyon", StringCompareShould.IgnoreCase);
-		beneficiary.PostalAddress.Country |> Should.be "FR");
-	}
+    let beneficiary = list.Single(item => item.Name.StartsWith("Agicap", StringComparison.InvariantCultureIgnoreCase));
+    beneficiary.PostalAddress |> Should.notBeNull();
+    beneficiary.PostalAddress.City |> Should.be "Lyon", StringCompareShould.IgnoreCase);
+    beneficiary.PostalAddress.Country |> Should.be "FR");
+  }
 }

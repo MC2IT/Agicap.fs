@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal
 
 open System.Text.Json
 
-/// Tests the features of the `BankJournalExport` class.
+/// Tests the features of the `BankJournalExport` record.
 [<TestClass>]
 type BankJournalExportTests() =
 
@@ -19,7 +19,7 @@ type BankJournalExportTests() =
 	}
 }
 
-/// Tests the features of the `BankJournalExportCounts` class.
+/// Tests the features of the `BankJournalExportCounts` record.
 [<TestClass>]
 type BankJournalExportCountsTests() =
 
@@ -36,7 +36,7 @@ type BankJournalExportCountsTests() =
 	}
 }
 
-/// Tests the features of the `BankJournalExportSummary` class.
+/// Tests the features of the `BankJournalExportSummary` record.
 [<TestClass>]
 type BankJournalExportSummaryTests() =
 

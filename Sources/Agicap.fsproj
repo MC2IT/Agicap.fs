@@ -59,6 +59,8 @@
 		<Compile Include="ChartOfAccounts/ThirdPartyApi.fs" />
 		<Compile Include="ChartOfAccounts/ChartOfAccountsApi.fs" />
 
+		<Compile Include="Payments/PostalAddress.fs" />
+
 		<Compile Include="PurchaseJournal/Typology.fs" />
 		<Compile Include="PurchaseJournal/AccountingLine.fs" />
 		<Compile Include="PurchaseJournal/PurchaseJournalEntry.fs" />

@@ -7,7 +7,7 @@ open System
 open System.IO
 open System.Text.Json
 
-/// Tests the features of the `Cursor` class.
+/// Tests the features of the `Cursor` record.
 [<TestClass>]
 type CursorTests() =
 
@@ -20,7 +20,7 @@ type CursorTests() =
     cursor.Before |> Should.be (Some (DateTime(2026, 6, 25, 8, 14, 52, DateTimeKind.Utc)))
     cursor.Size |> Should.be 247
 
-/// Tests the features of the `CursorPaginatedList` class.
+/// Tests the features of the `CursorPaginatedList` record.
 [<TestClass>]
 type CursorPaginatedListTests() =
 

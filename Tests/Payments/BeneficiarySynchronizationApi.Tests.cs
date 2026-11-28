@@ -4,33 +4,33 @@ namespace Mc2it.Agicap.Payments
 [<TestClass; CICondition(ConditionMode.Exclude)>]
 type BeneficiarySynchronizationApiTests() =
 
-	/// The client used to query the Agicap API.
-	private readonly BeneficiarySynchronizationApi api = Fixtures.createClient().Payments.Beneficiaries(Fixtures.EntityId).Synchronization;
+  /// The client used to query the Agicap API.
+  private readonly BeneficiarySynchronizationApi api = Fixtures.createClient().Payments.Beneficiaries(Fixtures.EntityId).Synchronization;
 
-	[<TestMethod>]
-	member _.Create() {
-		let beneficiary = new SynchronizedBeneficiary {
-			ErpId = "MC2IT-DEVELOPMENT",
-			Name = "MC2IT Development Department",
-			PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
-		};
+  [<TestMethod>]
+  member _.Create() {
+    let beneficiary = new SynchronizedBeneficiary {
+      ErpId = "MC2IT-DEVELOPMENT",
+      Name = "MC2IT Development Department",
+      PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
+    };
 
-		api.Create([beneficiary]) |> Should.notBe(Guid.Empty);
-	}
+    api.Create([beneficiary]) |> Should.notBe(Guid.Empty);
+  }
 
-	[<TestMethod>]
-	member _.Read() {
-		let syncId = Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
+  [<TestMethod>]
+  member _.Read() {
+    let syncId = Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
 
-		let synchronization = api.Read(syncId)
-		synchronization.CreatedAt.Date |> Should.be DateTime(2026, 8, 3, 0, 0, 0, DateTimeKind.Utc));
-		synchronization.Errors.Count |> Should.be 1
-		synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
-		synchronization.SyncId |> Should.be syncId);
+    let synchronization = api.Read(syncId)
+    synchronization.CreatedAt.Date |> Should.be DateTime(2026, 8, 3, 0, 0, 0, DateTimeKind.Utc));
+    synchronization.Errors.Count |> Should.be 1
+    synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
+    synchronization.SyncId |> Should.be syncId);
 
-		let error = List.head synchronization.Errors
-		error.ErrorCode |> Should.be BeneficiarySynchronizationErrorCode.IncompletePostalAddress);
-		error.ErrorMessage.ShouldStartWith("The synchronization failed");
-		error.RowIndex |> Should.be 0
-	}
+    let error = List.head synchronization.Errors
+    error.ErrorCode |> Should.be BeneficiarySynchronizationErrorCode.IncompletePostalAddress);
+    error.ErrorMessage.ShouldStartWith("The synchronization failed");
+    error.RowIndex |> Should.be 0
+  }
 }

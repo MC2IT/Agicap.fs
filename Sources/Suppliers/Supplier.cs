@@ -1,16 +1,16 @@
-namespace Mc2it.Agicap.Suppliers;
+namespace Mc2it.Agicap.Suppliers
 
 open System.Text.Json.Serialization
 
 /// Represents a supplier.
-type Supplier {
+type Supplier = {
 
 	/// The contacts of this supplier.
 	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public List<Contact>? Contacts { get; set; }
 
 	/// The date and time at which the supplier was created in Agicap.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)>]
 	public DateTime? CreatedAt { get; set; }
 
 	/// The identifier of the supplier in the ERP software.
@@ -18,7 +18,7 @@ type Supplier {
 	public string? ErpId { get; set; }
 
 	/// The supplier identifier.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)>]
 	public Guid Id { get; set; }
 
 	/// The ISO 639-1 code of the supplier preferred language.
@@ -58,10 +58,9 @@ type Supplier {
 	public string? ThirdPartyCode { get; set; }
 
 	/// The date and time at which the supplier was updated in Agicap.
-	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
+	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)>]
 	public DateTime? UpdatedAt { get; set; }
 
 	/// The VAT code of this supplier.
 	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public string? VatCode { get; set; }
-}
