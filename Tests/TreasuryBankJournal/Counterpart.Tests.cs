@@ -21,7 +21,7 @@ type CounterpartTests() =
 		(counterpart.CustomFields ?? []).Count |> Should.be 2);
 		counterpart.DebitInAccountingCurrency |> Should.be 200_000);
 		counterpart.DebitInOriginalCurrency |> Should.be 300_000);
-		counterpart.Document.ShouldNotBeNull();
+		counterpart.Document |> Should.notBeNull();
 		counterpart.ExchangeRate |> Should.be None
 		counterpart.JournalCode |> Should.be "SG1");
 		counterpart.LinkedExportedEntry |> Should.be None

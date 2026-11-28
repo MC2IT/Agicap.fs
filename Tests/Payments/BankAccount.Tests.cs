@@ -7,9 +7,9 @@ open System.Text.Json
 type BankAccountTests() =
 
 	[<TestMethod>]
-	public void IsEmpty() {
-		new BankAccount().IsEmpty.ShouldBeTrue();
-		new BankAccount { BankName = " ", Bic = " ", Identifier = " " }.IsEmpty.ShouldBeTrue();
+	member _.IsEmpty() {
+		new BankAccount().IsEmpty |> Should.beTrue;
+		new BankAccount { BankName = " ", Bic = " ", Identifier = " " }.IsEmpty |> Should.beTrue;
 	}
 
 	[<TestMethod>]

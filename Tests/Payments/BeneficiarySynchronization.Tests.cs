@@ -33,7 +33,7 @@ type BeneficiarySynchronizationErrorTests() =
 		error.RowIndex |> Should.be 0
 
 		let beneficiary = error.Beneficiary;
-		beneficiary.ShouldNotBeNull();
+		beneficiary |> Should.notBeNull();
 		beneficiary.ErpId |> Should.be "MC2IT-DEVELOPMENT");
 		beneficiary.Name |> Should.be "MC2IT Development Department");
 		beneficiary.PostalAddress?.Country |> Should.be "ZZZZ");

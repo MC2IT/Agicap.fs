@@ -7,9 +7,9 @@ open System.Text.Json
 type LegalAddressTests() =
 
 	[<TestMethod>]
-	public void IsEmpty() {
-		new LegalAddress().IsEmpty.ShouldBeTrue();
-		new LegalAddress { City = " ", Country = " ", StreetName = " " }.IsEmpty.ShouldBeTrue();
+	member _.IsEmpty() {
+		new LegalAddress().IsEmpty |> Should.beTrue;
+		new LegalAddress { City = " ", Country = " ", StreetName = " " }.IsEmpty |> Should.beTrue;
 	}
 
 	[<TestMethod>]

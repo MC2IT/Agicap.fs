@@ -10,7 +10,7 @@ type BeneficiaryApiTests() =
 	private readonly BeneficiaryApi api = Fixtures.createClient().Payments.Beneficiaries Fixtures.EntityId
 
 	[<TestMethod>]
-	public void CreateUpdateDelete() {
+	member _.CreateUpdateDelete() {
 		let beneficiary = new Beneficiary {
 			Name = "MC2IT Test Runner",
 			PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
@@ -19,7 +19,7 @@ type BeneficiaryApiTests() =
 		// It should create the specified beneficiary.
 		beneficiary.Id |> Should.be Guid.Empty);
 		api.Create(beneficiary)
-		beneficiary.Id.ShouldNotBe(Guid.Empty);
+		beneficiary.Id |> Should.notBe(Guid.Empty);
 
 		// It should throw an exception if the beneficiary already exists.
 		let exception = Should.Throw<HttpResponseException>(() => api.Create(beneficiary));
@@ -35,8 +35,8 @@ type BeneficiaryApiTests() =
 		api.Delete(beneficiary)
 	}
 
-	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
-	public void DeleteAll() => Assert.Inconclusive();
+	[<TestMethod; Ignore("This test requires an Agicap development environment.")>]
+	member _.DeleteAll() => Assert.Inconclusive();
 
 	[<TestMethod>]
 	member _.ReadAll() =
@@ -44,7 +44,7 @@ type BeneficiaryApiTests() =
 		list.Count.ShouldBeGreaterThan(1);
 
 		let beneficiary = list.Single(item => item.Name.StartsWith("Agicap", StringComparison.InvariantCultureIgnoreCase));
-		beneficiary.PostalAddress.ShouldNotBeNull();
+		beneficiary.PostalAddress |> Should.notBeNull();
 		beneficiary.PostalAddress.City |> Should.be "Lyon", StringCompareShould.IgnoreCase);
 		beneficiary.PostalAddress.Country |> Should.be "FR");
 	}

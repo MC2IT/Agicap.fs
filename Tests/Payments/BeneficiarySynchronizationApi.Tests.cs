@@ -8,18 +8,18 @@ type BeneficiarySynchronizationApiTests() =
 	private readonly BeneficiarySynchronizationApi api = Fixtures.createClient().Payments.Beneficiaries(Fixtures.EntityId).Synchronization;
 
 	[<TestMethod>]
-	public void Create() {
+	member _.Create() {
 		let beneficiary = new SynchronizedBeneficiary {
 			ErpId = "MC2IT-DEVELOPMENT",
 			Name = "MC2IT Development Department",
 			PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
 		};
 
-		api.Create([beneficiary]).ShouldNotBe(Guid.Empty);
+		api.Create([beneficiary]) |> Should.notBe(Guid.Empty);
 	}
 
 	[<TestMethod>]
-	public void Read() {
+	member _.Read() {
 		let syncId = Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
 
 		let synchronization = api.Read(syncId)

@@ -47,9 +47,6 @@ type Client(credential: NetworkCredential) =
   /// Provides access to the payments.
   // public Payments.PaymentApi Payments => Api this
 
-  /// Provides access to the purchase journal.
-  // public PurchaseJournal.PurchaseJournalApi PurchaseJournal => Api this
-
   /// Provides access to the treasury bank journal.
   // public TreasuryBankJournal.TreasuryBankJournalApi TreasuryBankJournal => Api this
 
@@ -158,7 +155,7 @@ type Client(credential: NetworkCredential) =
   /// Creates a new HTTP request.
   member private this.NewHttpRequest(method: HttpMethod, requestUri: string, ?query: IDictionary<string, string option>, ?content: HttpContent): HttpRequestMessage =
     let request = new HttpRequestMessage(method, Uri(this.BaseUrl, $"{requestUri}?{Client.NewQueryString(?parameters = query)}"))
-    match content with None -> () | Some content -> request.Content <- content
+    content |> Option.iter (fun content -> request.Content <- content)
     request.Headers.Add("User-Agent", this.UserAgent)
     request
 

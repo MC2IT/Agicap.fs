@@ -10,11 +10,13 @@ type EntityApi(client: Client, organizationId: Guid) =
   let requestUri = $"organizations/v1/{organizationId}/entities"
 
   /// Fetches the entity list.
-  member _.ReadAllAsync(?pageNumber: int, ?pageSize: int): Async<HttpResult<PaginatedList<Entity>>> = async {
-    let queryString = dict ["pageNumber", pageNumber |> Option.map string; "pageSize", pageSize |> Option.map string]
-    return! client.AsyncGet<PaginatedList<Entity>>(requestUri, queryString)
+  member _.AsyncReadAll(?pageNumber: int, ?pageSize: int): Async<HttpResult<PaginatedList<Entity>>> = async {
+    return! client.AsyncGet<PaginatedList<Entity>>(requestUri, dict [
+      "pageNumber", pageNumber |> Option.map string
+      "pageSize", pageSize |> Option.map string
+    ])
   }
 
   /// Fetches the entity list.
   member this.ReadAll(?pageNumber: int, ?pageSize: int): HttpResult<PaginatedList<Entity>> =
-    this.ReadAllAsync(?pageNumber = pageNumber, ?pageSize = pageSize) |> Async.RunSynchronouslyImmediate
+    this.AsyncReadAll(?pageNumber = pageNumber, ?pageSize = pageSize) |> Async.RunSynchronouslyImmediate

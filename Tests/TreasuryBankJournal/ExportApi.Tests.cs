@@ -7,17 +7,17 @@ type ExportApiTests() =
 	/// The client used to query the Agicap API.
 	private readonly ExportApi api = Fixtures.createClient().TreasuryBankJournal.Exports Fixtures.EntityId
 
-	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
-	public void Create() => Assert.Inconclusive();
+	[<TestMethod; Ignore("This test requires an Agicap development environment.")>]
+	member _.Create() => Assert.Inconclusive();
 
-	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
-	public void MarkAsImported() => Assert.Inconclusive();
+	[<TestMethod; Ignore("This test requires an Agicap development environment.")>]
+	member _.MarkAsImported() => Assert.Inconclusive();
 
-	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
-	public void MarkAsNotImported() => Assert.Inconclusive();
+	[<TestMethod; Ignore("This test requires an Agicap development environment.")>]
+	member _.MarkAsNotImported() => Assert.Inconclusive();
 
 	[<TestMethod>]
-	public void Read() {
+	member _.Read() {
 		let bankJournalExport = api.Read(Guid("575d62e4-e965-49fd-9a2d-b53bb1ad5434"))
 		bankJournalExport.EntityName |> Should.be "MC2IT");
 		bankJournalExport.Entries.Count |> Should.be 5);
@@ -40,7 +40,7 @@ type ExportApiTests() =
 
 		let exportSummary = List.head list.Items
 		exportSummary.ExportDateUtc |> Should.be DateTime(2026, 7, 21, 13, 52, 44, 861, DateTimeKind.Utc));
-		exportSummary.ExportId.ShouldNotBe(Guid.Empty);
+		exportSummary.ExportId |> Should.notBe(Guid.Empty);
 		exportSummary.ExportIndexInYear.ShouldBeGreaterThan(1);
 		exportSummary.ExportYear |> Should.be 2026);
 		exportSummary.IndexInYearOfFirstEntryInBankJournal.ShouldBeGreaterThan(1);

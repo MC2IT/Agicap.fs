@@ -7,7 +7,7 @@ open System.Text.Json
 type SynchronizedBeneficiaryTests() =
 
 	[<TestMethod>]
-	public void FromBeneficiary() {
+	member _.FromBeneficiary() {
 		let json = Path.Join(AppContext.BaseDirectory, "../Resources/Payments/Beneficiary.json") |> File.ReadAllText
 		let synchronizedBeneficiary = new SynchronizedBeneficiary("MC2IT-DEVELOPMENT", JsonSerializer.Deserialize<Beneficiary>(json, JsonSerializerOptions.Web))!);
 

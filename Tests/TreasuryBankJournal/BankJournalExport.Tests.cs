@@ -46,7 +46,7 @@ type BankJournalExportSummaryTests() =
 		let exportSummary = nonNull (JsonSerializer.Deserialize<BankJournalExportSummary>(json, JsonSerializerOptions.Web))
 
 		exportSummary.ExportDateUtc |> Should.be DateTime(2026, 6, 25, 8, 14, 52, DateTimeKind.Utc));
-		exportSummary.ExportId.ShouldNotBe(Guid.Empty);
+		exportSummary.ExportId |> Should.notBe(Guid.Empty);
 		exportSummary.ExportIndexInYear |> Should.be 1
 		exportSummary.ExportYear |> Should.be 2026);
 		exportSummary.IndexInYearOfFirstEntryInBankJournal |> Should.be 1

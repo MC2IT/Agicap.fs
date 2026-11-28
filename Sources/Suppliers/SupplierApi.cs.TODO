@@ -15,11 +15,11 @@ type SupplierApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The supplier list.</returns>
 	public CursorPaginatedList<Supplier> ReadAll(CancellationToken cancellationToken = default) =>
-		ReadAllAsync() |> Async.RunSynchronouslyImmediate
+		AsyncReadAll() |> Async.RunSynchronouslyImmediate
 
 	/// Fetches all suppliers.
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The supplier list.</returns>
-	public Async<CursorPaginatedList<Supplier>> ReadAllAsync(CancellationToken cancellationToken = default) =>
+	public Async<CursorPaginatedList<Supplier>> AsyncReadAll(CancellationToken cancellationToken = default) =>
 		await client.AsyncGet<CursorPaginatedList<Supplier>>(requestUri);
 }

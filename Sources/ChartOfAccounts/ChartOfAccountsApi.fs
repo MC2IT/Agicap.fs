@@ -20,5 +20,5 @@ type ChartOfAccountsApi(client: Client) =
 module ChartOfAccountsApi =
   type Client with
 
-  /// Provides access to the chart of accounts.
+    /// Provides access to the chart of accounts.
     member this.ChartOfAccounts = ChartOfAccountsApi this

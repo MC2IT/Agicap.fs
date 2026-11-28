@@ -54,10 +54,16 @@
 
 		<Compile Include="ChartOfAccounts/ImportResponse.fs" />
 		<Compile Include="ChartOfAccounts/AccountingAccount.fs" />
-		<Compile Include="ChartOfAccounts/AccountingAccountApi.fs" />
 		<Compile Include="ChartOfAccounts/ThirdParty.fs" />
+		<Compile Include="ChartOfAccounts/AccountingAccountApi.fs" />
 		<Compile Include="ChartOfAccounts/ThirdPartyApi.fs" />
 		<Compile Include="ChartOfAccounts/ChartOfAccountsApi.fs" />
+
+		<Compile Include="PurchaseJournal/Typology.fs" />
+		<Compile Include="PurchaseJournal/AccountingLine.fs" />
+		<Compile Include="PurchaseJournal/PurchaseJournalEntry.fs" />
+		<Compile Include="PurchaseJournal/AccountingPurchaseApi.fs" />
+		<Compile Include="PurchaseJournal/PurchaseJournalApi.fs" />
 
 		<Compile Include="Organizations/Entity.fs" />
 		<Compile Include="Organizations/EntityApi.fs" />

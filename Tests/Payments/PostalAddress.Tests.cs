@@ -7,9 +7,9 @@ open System.Text.Json
 type PostalAddressTests() =
 
 	[<TestMethod>]
-	public void IsEmpty() {
-		new PostalAddress().IsEmpty.ShouldBeTrue();
-		new PostalAddress { City = " ", Country = " ", StreetName = " " }.IsEmpty.ShouldBeTrue();
+	member _.IsEmpty() {
+		new PostalAddress().IsEmpty |> Should.beTrue;
+		new PostalAddress { City = " ", Country = " ", StreetName = " " }.IsEmpty |> Should.beTrue;
 	}
 
 	[<TestMethod>]

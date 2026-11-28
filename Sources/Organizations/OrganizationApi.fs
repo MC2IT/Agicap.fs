@@ -13,14 +13,16 @@ type OrganizationApi(client: Client) =
   member _.Entities(organizationId: Guid) = EntityApi(client, organizationId)
 
   /// Fetches the organization list.
-  member _.ReadAllAsync(?pageNumber: int, ?pageSize: int): Async<HttpResult<PaginatedList<Organization>>> = async {
-    let queryString = dict ["pageNumber", pageNumber |> Option.map string; "pageSize", pageSize |> Option.map string]
-    return! client.AsyncGet<PaginatedList<Organization>>(requestUri, queryString)
+  member _.AsyncReadAll(?pageNumber: int, ?pageSize: int): Async<HttpResult<PaginatedList<Organization>>> = async {
+    return! client.AsyncGet<PaginatedList<Organization>>(requestUri, dict [
+      "pageNumber", pageNumber |> Option.map string
+      "pageSize", pageSize |> Option.map string
+    ])
   }
 
   /// Fetches the organization list.
   member this.ReadAll(?pageNumber: int, ?pageSize: int): HttpResult<PaginatedList<Organization>> =
-    this.ReadAllAsync(?pageNumber = pageNumber, ?pageSize = pageSize) |> Async.RunSynchronouslyImmediate
+    this.AsyncReadAll(?pageNumber = pageNumber, ?pageSize = pageSize) |> Async.RunSynchronouslyImmediate
 
 /// Provides extension members the `Client` class.
 [<AutoOpen>]
