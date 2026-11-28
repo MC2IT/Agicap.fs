@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.Payments;
+namespace Mc2it.Agicap.Payments
 
 /// Tests the features of the `BeneficiarySynchronizationApi` class.
 [<TestClass; CICondition(ConditionMode.Exclude)>]

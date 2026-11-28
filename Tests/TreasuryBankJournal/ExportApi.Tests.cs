@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.TreasuryBankJournal;
+namespace Mc2it.Agicap.TreasuryBankJournal
 
 /// Tests the features of the `ExportApi` class.
 [<TestClass; CICondition(ConditionMode.Exclude)>]

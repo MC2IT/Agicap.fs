@@ -11,6 +11,9 @@ open System.Net.Http.Json
 open System.Text.Json
 open System.Web
 
+/// The result returned by the HTTP request methods.
+type HttpResult<'T> = Result<'T, HttpRequestException>
+
 /// Retrieves and manages Agicap data with HTTP requests.
 type Client(credential: NetworkCredential) =
 
@@ -89,14 +92,14 @@ type Client(credential: NetworkCredential) =
   member this.Authenticate(?scopes: string array): Result<AccessToken, HttpRequestException> =
     this.AsyncAuthenticate(?scopes = scopes) |> Async.RunSynchronouslyImmediate
 
-  /// Sends a <c>DELETE</c> request to the specified URI.
-  member internal this.AsyncDelete(requestUri: string, ?query: IDictionary<string, string option>): Async<Result<HttpResponseMessage, HttpRequestException>> = async {
+  /// Sends a `DELETE` request to the specified URI.
+  member internal this.AsyncDelete(requestUri: string, ?query: IDictionary<string, string option>): Async<HttpResult<HttpResponseMessage>> = async {
     use request = this.NewHttpRequest(HttpMethod.Delete, requestUri, ?query = query)
     return! this.SendAsync request
   }
 
-  /// Sends a <c>GET</c> request to the specified URI and returns the value that results from deserializing the response body as JSON.
-  member internal this.AsyncGet<'T when 'T: not null and 'T: not struct>(requestUri: string, ?query: IDictionary<string, string option>): Async<Result<'T, HttpRequestException>> = async {
+  /// Sends a `GET` request to the specified URI and returns the value that results from deserializing the response body as JSON.
+  member internal this.AsyncGet<'T when 'T: not null and 'T: not struct>(requestUri: string, ?query: IDictionary<string, string option>): Async<HttpResult<'T>> = async {
     use request = this.NewHttpRequest(HttpMethod.Get, requestUri, ?query = query)
     match! this.SendAsync request with
     | Error ex -> return Error ex
@@ -106,20 +109,20 @@ type Client(credential: NetworkCredential) =
       return Ok (nonNull object)
   }
 
-  /// Sends a <c>PATCH</c> request to the specified URI containing the `value` serialized as JSON in the request body.
-  member internal this.AsyncPatch<'T>(requestUri: string, value: 'T, ?query: IDictionary<string, string option>): Async<Result<HttpResponseMessage, HttpRequestException>> = async {
+  /// Sends a `PATCH` request to the specified URI containing the `value` serialized as JSON in the request body.
+  member internal this.AsyncPatch<'T>(requestUri: string, value: 'T, ?query: IDictionary<string, string option>): Async<HttpResult<HttpResponseMessage>> = async {
     use request = this.NewHttpRequest(HttpMethod.Patch, requestUri, ?query = query, content = JsonContent.Create value)
     return! this.SendAsync request
   }
 
-  /// Sends a <c>POST</c> request to the specified URI containing the `value` serialized as JSON in the request body.
-  member internal this.AsyncPost<'T>(requestUri: string, value: 'T, ?query: IDictionary<string, string option>): Async<Result<HttpResponseMessage, HttpRequestException>> = async {
+  /// Sends a `POST` request to the specified URI containing the `value` serialized as JSON in the request body.
+  member internal this.AsyncPost<'T>(requestUri: string, value: 'T, ?query: IDictionary<string, string option>): Async<HttpResult<HttpResponseMessage>> = async {
     use request = this.NewHttpRequest(HttpMethod.Post, requestUri, ?query = query, content = JsonContent.Create value)
     return! this.SendAsync request
   }
 
-  /// Sends a <c>PUT</c> request to the specified URI containing the `value` serialized as JSON in the request body.
-  member internal this.AsyncPut<'T>(requestUri: string, value: 'T, ?query: IDictionary<string, string option>): Async<Result<HttpResponseMessage, HttpRequestException>> = async {
+  /// Sends a `PUT` request to the specified URI containing the `value` serialized as JSON in the request body.
+  member internal this.AsyncPut<'T>(requestUri: string, value: 'T, ?query: IDictionary<string, string option>): Async<HttpResult<HttpResponseMessage>> = async {
     use request = this.NewHttpRequest(HttpMethod.Put, requestUri, ?query = query, content = JsonContent.Create value)
     return! this.SendAsync request
   }
@@ -173,7 +176,7 @@ type Client(credential: NetworkCredential) =
 
   /// Sends an HTTP request message.
   /// Returns the received HTTP response message.
-  member private this.SendAsync(request: HttpRequestMessage): Async<Result<HttpResponseMessage, HttpRequestException>> = async {
+  member private this.SendAsync(request: HttpRequestMessage): Async<HttpResult<HttpResponseMessage>> = async {
     if not this.IsAuthenticated then do! this.AsyncAuthenticate() |> Async.ignore<Result<AccessToken, HttpRequestException>>
     request.Headers.Authorization <- Headers.AuthenticationHeaderValue("Bearer", accessToken.Value)
 

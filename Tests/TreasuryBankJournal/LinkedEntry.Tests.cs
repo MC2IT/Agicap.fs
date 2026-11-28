@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.TreasuryBankJournal;
+namespace Mc2it.Agicap.TreasuryBankJournal
 
 open System.Text.Json
 

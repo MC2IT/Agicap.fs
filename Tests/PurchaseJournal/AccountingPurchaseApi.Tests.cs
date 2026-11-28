@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.PurchaseJournal;
+namespace Mc2it.Agicap.PurchaseJournal
 
 /// Tests the features of the `AccountingPurchaseApi` class.
 [<TestClass; CICondition(ConditionMode.Exclude)>]

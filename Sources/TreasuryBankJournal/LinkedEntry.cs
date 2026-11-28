@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.TreasuryBankJournal;
+namespace Mc2it.Agicap.TreasuryBankJournal
 
 /// Represents a reference to a previously exported journal entry linked to a counterpart.
 type LinkedEntry {

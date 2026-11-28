@@ -3,8 +3,7 @@ namespace Mc2it.Agicap.Suppliers;
 open System.Net.Http.Json
 
 /// Manages the suppliers of the entity with the specified identifier.
-/// <param name="entityId">The entity identifier.</param>
-type SupplierApi(client: Client, int entityId) {
+type SupplierApi(client: Client, entityId: int) =
 
 	/// The relative URI of the API endpoint.
 	let requestUri = $"suppliers/v1/entities/{entityId}";
@@ -16,7 +15,7 @@ type SupplierApi(client: Client, int entityId) {
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The supplier list.</returns>
 	public CursorPaginatedList<Supplier> ReadAll(CancellationToken cancellationToken = default) =>
-		ReadAllAsync(cancellationToken) |> Async.RunSynchronouslyImmediate;
+		ReadAllAsync() |> Async.RunSynchronouslyImmediate
 
 	/// Fetches all suppliers.
 	/// <param name="cancellationToken">The token to cancel the operation.</param>

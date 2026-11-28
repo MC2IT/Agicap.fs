@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.Payments;
+namespace Mc2it.Agicap.Payments
 
 open System.Text.Json
 

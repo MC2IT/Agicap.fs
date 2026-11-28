@@ -3,8 +3,7 @@ namespace Mc2it.Agicap.Suppliers;
 open System.Net.Http.Json
 
 /// Manages the sychronization of suppliers of the entity with the specified identifier.
-/// <param name="entityId">The entity identifier.</param>
-type SupplierSynchronizationApi(client: Client, int entityId) {
+type SupplierSynchronizationApi(client: Client, entityId: int) =
 
 	/// The relative URI of the API endpoint.
 	let requestUri = $"suppliers/v1/entities/{entityId}/sync";
@@ -14,7 +13,7 @@ type SupplierSynchronizationApi(client: Client, int entityId) {
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The identifier of the newly started synchronization.</returns>
 	public Guid Create(IEnumerable<Supplier> suppliers) =>
-		CreateAsync(suppliers, cancellationToken) |> Async.RunSynchronouslyImmediate;
+		CreateAsync(suppliers) |> Async.RunSynchronouslyImmediate
 
 	/// Starts a bulk synchronization of suppliers from the ERP software.
 	/// <param name="suppliers">The suppliers to synchronize.</param>
@@ -22,7 +21,7 @@ type SupplierSynchronizationApi(client: Client, int entityId) {
 	/// <returns>The identifier of the newly started synchronization.</returns>
 	public Async<Guid> CreateAsync(IEnumerable<Supplier> suppliers) {
 		use response = await client.AsyncPost(requestUri, new { Items = suppliers }, cancellationToken: cancellationToken);
-		return (await response.Content.ReadFromJsonAsync<SynchronizationIdentifier>(cancellationToken))!.SyncId;
+		return (await response.Content.ReadFromJsonAsync<SynchronizationIdentifier>())!.SyncId;
 	}
 
 	/// Fetches the synchronization report with the specified identifier.
@@ -30,7 +29,7 @@ type SupplierSynchronizationApi(client: Client, int entityId) {
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The synchronization report with the specified identifier.</returns>
 	public SupplierSynchronization Read(Guid syncId) =>
-		ReadAsync(syncId, cancellationToken) |> Async.RunSynchronouslyImmediate;
+		ReadAsync(syncId) |> Async.RunSynchronouslyImmediate
 
 	/// Fetches the synchronization report with the specified identifier.
 	/// <param name="syncId">The identifier of the synchronization report.</param>

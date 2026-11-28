@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.PurchaseJournal;
+namespace Mc2it.Agicap.PurchaseJournal
 
 open System.Text.Json.Serialization
 

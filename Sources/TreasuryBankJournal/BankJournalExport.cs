@@ -1,4 +1,4 @@
-namespace Mc2it.Agicap.TreasuryBankJournal;
+namespace Mc2it.Agicap.TreasuryBankJournal
 
 /// Represents an export of the bank journal.
 type BankJournalExport {

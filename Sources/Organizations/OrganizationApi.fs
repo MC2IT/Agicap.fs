@@ -2,7 +2,6 @@ namespace Mc2it.Agicap.Organizations
 
 open Mc2it.Agicap
 open System
-open System.Net.Http
 
 /// Manages the organizations.
 type OrganizationApi(client: Client) =
@@ -14,13 +13,13 @@ type OrganizationApi(client: Client) =
   member _.Entities(organizationId: Guid) = EntityApi(client, organizationId)
 
   /// Fetches the organization list.
-  member _.ReadAllAsync(?pageNumber: int, ?pageSize: int): Async<Result<PaginatedList<Organization>, HttpRequestException>> = async {
+  member _.ReadAllAsync(?pageNumber: int, ?pageSize: int): Async<HttpResult<PaginatedList<Organization>>> = async {
     let queryString = dict ["pageNumber", pageNumber |> Option.map string; "pageSize", pageSize |> Option.map string]
     return! client.AsyncGet<PaginatedList<Organization>>(requestUri, queryString)
   }
 
   /// Fetches the organization list.
-  member this.ReadAll(?pageNumber: int, ?pageSize: int): Result<PaginatedList<Organization>, HttpRequestException> =
+  member this.ReadAll(?pageNumber: int, ?pageSize: int): HttpResult<PaginatedList<Organization>> =
     this.ReadAllAsync(?pageNumber = pageNumber, ?pageSize = pageSize) |> Async.RunSynchronouslyImmediate
 
 /// Provides extension members the `Client` class.

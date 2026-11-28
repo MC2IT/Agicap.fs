@@ -1,10 +1,9 @@
-namespace Mc2it.Agicap.PurchaseJournal;
+namespace Mc2it.Agicap.PurchaseJournal
 
 open System.Globalization
 
 /// Manages the accounting purchases of the purchase journal.
-/// <param name="entityId">The entity identifier.</param>
-type AccountingPurchaseApi(client: Client, int entityId) {
+type AccountingPurchaseApi(client: Client, entityId: int) =
 
 	/// The relative URI of the API endpoint.
 	let requestUri = $"purchase-journal/v1/entities/{entityId}/accounting-purchases";
@@ -13,7 +12,7 @@ type AccountingPurchaseApi(client: Client, int entityId) {
 	/// <param name="entriesNotImported">The purchase journal entries to mark as not imported.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	public void MarkAsNotImported(IEnumerable<NotImportedEntry> entriesNotImported) =>
-		MarkAsNotImportedAsync(entriesNotImported, cancellationToken) |> Async.RunSynchronouslyImmediate;
+		MarkAsNotImportedAsync(entriesNotImported) |> Async.RunSynchronouslyImmediate
 
 	/// Notifies Agicap that the specified purchase journal entries were not correctly imported in the client accounting system.
 	/// <param name="entriesNotImported">The purchase journal entries to mark as not imported.</param>
@@ -30,7 +29,7 @@ type AccountingPurchaseApi(client: Client, int entityId) {
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The entries of the purchase journal.</returns>
 	public PaginatedList<PurchaseJournalEntry> ReadAll(DateTime? lastSynchronizationDate = null, int? pageNumber = null, int? pageSize = null, string? include = null) =>
-		ReadAllAsync(lastSynchronizationDate, pageNumber, pageSize, include, cancellationToken) |> Async.RunSynchronouslyImmediate;
+		ReadAllAsync(lastSynchronizationDate, pageNumber, pageSize, include) |> Async.RunSynchronouslyImmediate
 
 	/// Fetches the entries of the purchase journal.
 	/// <param name="lastSynchronizationDate">The date of the last synchronization.</param>
@@ -47,6 +46,6 @@ type AccountingPurchaseApi(client: Client, int entityId) {
 			["PageSize"] = pageSize
 		};
 
-		return! client.AsyncGet<PaginatedList<PurchaseJournalEntry>>(requestUri, queryString, cancellationToken);
+		return! client.AsyncGet<PaginatedList<PurchaseJournalEntry>>(requestUri, queryString);
 	}
 }
