@@ -15,9 +15,8 @@ type ClientTests() =
     client.IsAuthenticated |> Should.beFalse
 
     let scopes = [| "agicap:public-api"; "public-api:manage-payment-beneficiaries"; "public-api:manage-suppliers" |]
-    let result = client.Authenticate scopes
-    match result with
-    | Error _ -> Should.beFalse result.IsError
+    match client.Authenticate scopes with
+    | Error _ as result -> Should.beFalse result.IsError
     | Ok accessToken ->
       client.IsAuthenticated |> Should.beTrue
       accessToken.HasExpired |> Should.beFalse

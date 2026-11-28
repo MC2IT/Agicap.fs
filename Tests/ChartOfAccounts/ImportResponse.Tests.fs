@@ -20,9 +20,8 @@ type ImportResponseTests() =
     importResponse.ImportId |> Should.notBe Guid.Empty
     importResponse.ImportStatus |> Should.be Done
 
-    let importSummary = importResponse.ImportSummary
-    match importSummary with
-    | None -> Should.beFalse importSummary.IsNone
-    | Some record ->
-      record.ImportedCount |> Should.be 1
-      record.NotImportedCount |> Should.be 3
+    match importResponse.ImportSummary with
+    | None as option -> Should.beFalse option.IsNone
+    | Some importSummary ->
+      importSummary.ImportedCount |> Should.be 1
+      importSummary.NotImportedCount |> Should.be 3
