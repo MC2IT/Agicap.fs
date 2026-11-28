@@ -16,14 +16,14 @@ type BeneficiaryApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The identifier of the newly created beneficiary.</returns>
 	public Guid Create(Beneficiary beneficiary) =>
-		CreateAsync(beneficiary) |> Async.RunSynchronouslyImmediate
+		AsyncCreate(beneficiary) |> Async.RunSynchronouslyImmediate
 
 	/// Creates a new beneficiary.
 	/// <param name="beneficiary">The beneficiary to create.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The identifier of the newly created beneficiary.</returns>
-	public Async<Guid> CreateAsync(Beneficiary beneficiary) {
-		use response = await client.AsyncPost(requestUri, beneficiary, cancellationToken: cancellationToken);
+	public Async<Guid> AsyncCreate(Beneficiary beneficiary) {
+		use! response = client.AsyncPost(requestUri, beneficiary);
 		return beneficiary.Id = await response.Content.ReadFromJsonAsync<Guid>();
 	}
 
@@ -51,7 +51,7 @@ type BeneficiaryApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>Completes when the beneficiary has been deleted.</returns>
 	public async Task AsyncDelete(Guid beneficiaryId) =>
-		await client.AsyncDelete($"{requestUri}/{beneficiaryId}", cancellationToken: cancellationToken);
+		await client.AsyncDelete($"{requestUri}/{beneficiaryId}");
 
 	/// Deletes all beneficiaries.
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
@@ -62,7 +62,7 @@ type BeneficiaryApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>Completes when the beneficiaries have been deleted.</returns>
 	public async Task DeleteAllAsync(CancellationToken cancellationToken = default) =>
-		await client.AsyncDelete(requestUri, cancellationToken: cancellationToken);
+		await client.AsyncDelete(requestUri);
 
 	/// Fetches all beneficiaries.
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
@@ -74,7 +74,7 @@ type BeneficiaryApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The beneficiary list.</returns>
 	public Async<List<Beneficiary>> ReadAllAsync(CancellationToken cancellationToken = default) =>
-		await client.AsyncGet<List<Beneficiary>>(requestUri, cancellationToken: cancellationToken);
+		await client.AsyncGet<List<Beneficiary>>(requestUri);
 
 	/// Updates the specified beneficiary.
 	/// <param name="beneficiary">The beneficiary to update.</param>
@@ -87,5 +87,5 @@ type BeneficiaryApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>Completes when the beneficiary has been updated.</returns>
 	public async Task UpdateAsync(Beneficiary beneficiary) =>
-		await client.AsyncPut($"{requestUri}/{beneficiary.Id}", beneficiary, cancellationToken: cancellationToken);
+		await client.AsyncPut($"{requestUri}/{beneficiary.Id}", beneficiary);
 }

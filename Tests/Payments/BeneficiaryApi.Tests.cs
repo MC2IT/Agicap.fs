@@ -7,7 +7,7 @@ open System.Net
 type BeneficiaryApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly BeneficiaryApi api = Fixtures.createClient().Payments.Beneficiaries(Fixtures.EntityId);
+	private readonly BeneficiaryApi api = Fixtures.createClient().Payments.Beneficiaries Fixtures.EntityId
 
 	[<TestMethod>]
 	public void CreateUpdateDelete() {
@@ -18,21 +18,21 @@ type BeneficiaryApiTests() =
 
 		// It should create the specified beneficiary.
 		beneficiary.Id |> Should.be Guid.Empty);
-		api.Create(beneficiary, testContext.CancellationToken);
+		api.Create(beneficiary)
 		beneficiary.Id.ShouldNotBe(Guid.Empty);
 
 		// It should throw an exception if the beneficiary already exists.
-		let exception = Should.Throw<HttpResponseException>(() => api.Create(beneficiary, testContext.CancellationToken));
+		let exception = Should.Throw<HttpResponseException>(() => api.Create(beneficiary));
 		exception.StatusCode |> Should.be HttpStatusCode.Conflict);
 		exception.ProblemDetails?.Title?.ShouldMatch("beneficiary.*MC2IT.*exists");
 
 		// It should update the specified beneficiary.
 		beneficiary.PostalAddress.Number = "29";
 		beneficiary.PostalAddress.ZipCode = "34690";
-		api.Update(beneficiary, testContext.CancellationToken);
+		api.Update(beneficiary)
 
 		// It should delete the specified beneficiary.
-		api.Delete(beneficiary, testContext.CancellationToken);
+		api.Delete(beneficiary)
 	}
 
 	[TestMethod, Ignore("This test requires an Agicap development environment.")>]

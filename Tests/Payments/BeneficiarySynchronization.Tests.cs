@@ -30,7 +30,7 @@ type BeneficiarySynchronizationErrorTests() =
 		let error = nonNull (JsonSerializer.Deserialize<BeneficiarySynchronizationError>(json, JsonSerializerOptions.Web))
 		error.ErrorCode |> Should.be BeneficiarySynchronizationErrorCode.IncompletePostalAddress);
 		error.ErrorMessage.ShouldStartWith("The synchronization failed");
-		error.RowIndex |> Should.be 0);
+		error.RowIndex |> Should.be 0
 
 		let beneficiary = error.Beneficiary;
 		beneficiary.ShouldNotBeNull();

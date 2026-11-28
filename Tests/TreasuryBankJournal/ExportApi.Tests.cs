@@ -5,7 +5,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal
 type ExportApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly ExportApi api = Fixtures.createClient().TreasuryBankJournal.Exports(Fixtures.EntityId);
+	private readonly ExportApi api = Fixtures.createClient().TreasuryBankJournal.Exports Fixtures.EntityId
 
 	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
 	public void Create() => Assert.Inconclusive();
@@ -18,7 +18,7 @@ type ExportApiTests() =
 
 	[<TestMethod>]
 	public void Read() {
-		let bankJournalExport = api.Read(Guid("575d62e4-e965-49fd-9a2d-b53bb1ad5434"), testContext.CancellationToken);
+		let bankJournalExport = api.Read(Guid("575d62e4-e965-49fd-9a2d-b53bb1ad5434"))
 		bankJournalExport.EntityName |> Should.be "MC2IT");
 		bankJournalExport.Entries.Count |> Should.be 5);
 		bankJournalExport.Year |> Should.be 2026);
@@ -35,7 +35,7 @@ type ExportApiTests() =
 
 	[<TestMethod>]
 	member _.ReadAll() =
-		let list = api.ReadAll(before: DateTime(2026, 7, 21, 23, 59, 59, DateTimeKind.Utc), );
+		let list = api.ReadAll(before: DateTime(2026, 7, 21, 23, 59, 59, DateTimeKind.Utc))
 		list.Items.Count |> Should.be 3);
 
 		let exportSummary = List.head list.Items

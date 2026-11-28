@@ -13,7 +13,7 @@ type PurchaseJournalEntryTests() =
 		let purchaseJournalEntry = nonNull (JsonSerializer.Deserialize<PurchaseJournalEntry>(json, JsonSerializerOptions.Web))
 
 		purchaseJournalEntry.AccountingLines.Count |> Should.be 3);
-		purchaseJournalEntry.AccountingLines.Sum(accountingLine => accountingLine.Credit - accountingLine.Debit) |> Should.be 0);
+		purchaseJournalEntry.AccountingLines.Sum(accountingLine => accountingLine.Credit - accountingLine.Debit) |> Should.be 0
 		purchaseJournalEntry.AccountingLines.All(accountingLine => accountingLine.Currency = "USD").ShouldBeTrue();
 
 		purchaseJournalEntry.AgicapUniqueId |> Should.be (Guid "d3b07384-d9a3-4e5d-8c7c-8f9f1c2b3a4b"));

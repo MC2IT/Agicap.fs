@@ -16,17 +16,17 @@ type ExportApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The bank journal entries ready to be exported, or `null` if there are no entries.</returns>
 	public BankJournalExport? Create(Guid? exportId = null, BankJournalExportCounts? currentExportCounts = null) =>
-		CreateAsync(exportId, currentExportCounts) |> Async.RunSynchronouslyImmediate
+		AsyncCreate(exportId, currentExportCounts) |> Async.RunSynchronouslyImmediate
 
 	/// Exports all bank journal entries ready to be exported.
 	/// <param name="exportId">The identifier to assign to the export.</param>
 	/// <param name="currentExportCounts">Optional export parameters allowing to set where to start.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The bank journal entries ready to be exported, or `null` if there are no entries.</returns>
-	public Async<BankJournalExport?> CreateAsync(Guid? exportId = null, BankJournalExportCounts? currentExportCounts = null) {
+	public Async<BankJournalExport?> AsyncCreate(Guid? exportId = null, BankJournalExportCounts? currentExportCounts = null) {
 		exportId ??= Guid.CreateVersion7();
-		let content = currentExportCounts is null ? null : new { CurrentExportCounts = currentExportCounts };
-		use response = await client.AsyncPost($"{requestUri}/exports/{exportId}", content, cancellationToken: cancellationToken);
+		let content = currentExportCounts is null ? null : {| CurrentExportCounts = currentExportCounts };
+		use! response = client.AsyncPost($"{requestUri}/exports/{exportId}", content);
 		return response.StatusCode = HttpStatusCode.NoContent ? null : await response.Content.ReadFromJsonAsync<BankJournalExport>();
 	}
 
@@ -54,7 +54,7 @@ type ExportApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>Completes when the bank journal entries have been submitted.</returns>
 	public async Task MarkAsImportedAsync(IEnumerable<ImportedEntry> entriesImported) =>
-		await client.AsyncPost($"{requestUri}/exported-bank-journal-entries/mark-as-imported", new { EntriesImported = entriesImported }, cancellationToken: cancellationToken);
+		await client.AsyncPost($"{requestUri}/exported-bank-journal-entries/mark-as-imported", {| EntriesImported = entriesImported });
 
 	/// Notifies Agicap that the specified bank journal entries were not correctly imported in the client accounting system.
 	/// <param name="entriesNotImported">The bank journal entries to mark as not imported.</param>
@@ -67,7 +67,7 @@ type ExportApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>Completes when the bank journal entries have been submitted.</returns>
 	public async Task MarkAsNotImportedAsync(IEnumerable<NotImportedEntry> entriesNotImported) =>
-		await client.AsyncPost($"{requestUri}/exported-bank-journal-entries/mark-as-not-imported", new { EntriesNotImported = entriesNotImported }, cancellationToken: cancellationToken);
+		await client.AsyncPost($"{requestUri}/exported-bank-journal-entries/mark-as-not-imported", {| EntriesNotImported = entriesNotImported });
 
 	/// Fetches the bank journal export with the specified identifier.
 	/// <param name="exportId">The identifier to assign to the export.</param>
@@ -81,7 +81,7 @@ type ExportApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The bank journal export with the specified identifier.</returns>
 	public Async<BankJournalExport> ReadAsync(Guid exportId) =>
-		await client.AsyncGet<BankJournalExport>($"{requestUri}/exports/{exportId}", cancellationToken: cancellationToken);
+		await client.AsyncGet<BankJournalExport>($"{requestUri}/exports/{exportId}");
 
 	/// Fetches a list of short summaries of bank journal entries from previous exports.
 	/// <param name="size">The number of bank journal entries to fetch.</param>

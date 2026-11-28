@@ -19,7 +19,7 @@ type AccountingPurchaseApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>Completes when the purchase journal entries have been submitted.</returns>
 	public async Task MarkAsNotImportedAsync(IEnumerable<NotImportedEntry> entriesNotImported) =>
-		await client.AsyncPost($"{requestUri}/exported/mark-as-not-imported", new { EntriesNotImported = entriesNotImported }, cancellationToken: cancellationToken);
+		await client.AsyncPost($"{requestUri}/exported/mark-as-not-imported", {| EntriesNotImported = entriesNotImported });
 
 	/// Fetches the entries of the purchase journal.
 	/// <param name="lastSynchronizationDate">The date of the last synchronization.</param>

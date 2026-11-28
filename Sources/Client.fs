@@ -35,9 +35,6 @@ type Client(credential: NetworkCredential) =
   /// The base URL of the remote API endpoint.
   member val BaseUrl = Uri "https://api.agicap.com/public/" with get, set
 
-  /// Provides access to the chart of accounts.
-  // public ChartOfAccounts.ChartOfAccountsApi ChartOfAccounts => Api this
-
   /// The client identifier and secret.
   member val Credential: NetworkCredential = credential with get, set
 
@@ -66,7 +63,7 @@ type Client(credential: NetworkCredential) =
       GC.SuppressFinalize this
 
   /// Generates a new access token for the given delegated permissions.
-  member this.AsyncAuthenticate(?scopes: string array): Async<Result<AccessToken, HttpRequestException>> = async {
+  member this.AsyncAuthenticate(?scopes: string array): Async<HttpResult<AccessToken>> = async {
     let oauthScopes = defaultArg scopes [||]
     let content = dict [
       "client_id", this.Credential.UserName
@@ -89,7 +86,7 @@ type Client(credential: NetworkCredential) =
   }
 
   /// Generates a new access token for the given delegated permissions.
-  member this.Authenticate(?scopes: string array): Result<AccessToken, HttpRequestException> =
+  member this.Authenticate(?scopes: string array): HttpResult<AccessToken> =
     this.AsyncAuthenticate(?scopes = scopes) |> Async.RunSynchronouslyImmediate
 
   /// Sends a `DELETE` request to the specified URI.
@@ -103,10 +100,11 @@ type Client(credential: NetworkCredential) =
     use request = this.NewHttpRequest(HttpMethod.Get, requestUri, ?query = query)
     match! this.SendAsync request with
     | Error ex -> return Error ex
-    | Ok response ->
+    | Ok disposable ->
+      use response = disposable
       let! cancellationToken = Async.CancellationToken
-      let! object = response.Content.ReadFromJsonAsync<'T> cancellationToken |> Async.Await
-      return Ok (nonNull object)
+      let! content = response.Content.ReadFromJsonAsync<'T> cancellationToken |> Async.Await
+      return Ok (nonNull content)
   }
 
   /// Sends a `PATCH` request to the specified URI containing the `value` serialized as JSON in the request body.
@@ -177,7 +175,7 @@ type Client(credential: NetworkCredential) =
   /// Sends an HTTP request message.
   /// Returns the received HTTP response message.
   member private this.SendAsync(request: HttpRequestMessage): Async<HttpResult<HttpResponseMessage>> = async {
-    if not this.IsAuthenticated then do! this.AsyncAuthenticate() |> Async.ignore<Result<AccessToken, HttpRequestException>>
+    if not this.IsAuthenticated then do! this.AsyncAuthenticate() |> Async.ignore<HttpResult<AccessToken>>
     request.Headers.Authorization <- Headers.AuthenticationHeaderValue("Bearer", accessToken.Value)
 
     try

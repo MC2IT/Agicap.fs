@@ -13,15 +13,15 @@ type SupplierSynchronizationApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The identifier of the newly started synchronization.</returns>
 	public Guid Create(IEnumerable<Supplier> suppliers) =>
-		CreateAsync(suppliers) |> Async.RunSynchronouslyImmediate
+		AsyncCreate(suppliers) |> Async.RunSynchronouslyImmediate
 
 	/// Starts a bulk synchronization of suppliers from the ERP software.
 	/// <param name="suppliers">The suppliers to synchronize.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The identifier of the newly started synchronization.</returns>
-	public Async<Guid> CreateAsync(IEnumerable<Supplier> suppliers) {
-		use response = await client.AsyncPost(requestUri, new { Items = suppliers }, cancellationToken: cancellationToken);
-		return (await response.Content.ReadFromJsonAsync<SynchronizationIdentifier>())!.SyncId;
+	public Async<Guid> AsyncCreate(IEnumerable<Supplier> suppliers) {
+		use! response = client.AsyncPost(requestUri, {| Items = suppliers });
+		return! response.Content.ReadFromJsonAsync<SynchronizationIdentifier>())!.SyncId;
 	}
 
 	/// Fetches the synchronization report with the specified identifier.
@@ -36,5 +36,5 @@ type SupplierSynchronizationApi(client: Client, entityId: int) =
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The synchronization report with the specified identifier.</returns>
 	public Async<SupplierSynchronization> ReadAsync(Guid syncId) =>
-		await client.AsyncGet<SupplierSynchronization>($"{requestUri}/{syncId}", cancellationToken: cancellationToken);
+		await client.AsyncGet<SupplierSynchronization>($"{requestUri}/{syncId}");
 }

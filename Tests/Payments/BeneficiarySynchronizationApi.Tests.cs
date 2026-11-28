@@ -15,14 +15,14 @@ type BeneficiarySynchronizationApiTests() =
 			PostalAddress = new() { City = "Fabrègues", Country = "FR", StreetName = "Rue Gine" }
 		};
 
-		api.Create([beneficiary], testContext.CancellationToken).ShouldNotBe(Guid.Empty);
+		api.Create([beneficiary]).ShouldNotBe(Guid.Empty);
 	}
 
 	[<TestMethod>]
 	public void Read() {
 		let syncId = Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
 
-		let synchronization = api.Read(syncId, );
+		let synchronization = api.Read(syncId)
 		synchronization.CreatedAt.Date |> Should.be DateTime(2026, 8, 3, 0, 0, 0, DateTimeKind.Utc));
 		synchronization.Errors.Count |> Should.be 1
 		synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
@@ -31,6 +31,6 @@ type BeneficiarySynchronizationApiTests() =
 		let error = List.head synchronization.Errors
 		error.ErrorCode |> Should.be BeneficiarySynchronizationErrorCode.IncompletePostalAddress);
 		error.ErrorMessage.ShouldStartWith("The synchronization failed");
-		error.RowIndex |> Should.be 0);
+		error.RowIndex |> Should.be 0
 	}
 }

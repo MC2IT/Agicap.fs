@@ -17,9 +17,9 @@ type AccountingLineTests() =
 		accountingLine.AdditionalAnalyticalCodes.ShouldBeEmpty();
 		accountingLine.AnalyticalCodes |> Should.be new Dictionary<string, string>() { ["BusinessScope"] = "R&D", ["PurchaseType"] = "Cloud servers" });
 		accountingLine.ConversionRate |> Should.be 0.8);
-		accountingLine.ConvertedCreditAmount |> Should.be 0);
+		accountingLine.ConvertedCreditAmount |> Should.be 0
 		accountingLine.ConvertedDebitAmount |> Should.be 80);
-		accountingLine.Credit |> Should.be 0);
+		accountingLine.Credit |> Should.be 0
 		accountingLine.Currency |> Should.be "USD");
 		accountingLine.Debit |> Should.be 100);
 		accountingLine.LineItemId |> Should.be (Guid "a1b2c3d4-e5f6-7890-abcd-ef1234567890"));
