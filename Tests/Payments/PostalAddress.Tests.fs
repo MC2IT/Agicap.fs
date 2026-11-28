@@ -13,7 +13,7 @@ type PostalAddressTests() =
   [<TestMethod>]
   member _.IsEmpty() =
     Should.beTrue PostalAddress.Default.IsEmpty
-    { PostalAddress.Default with City = " "; Country = " "; StreetName = " " }.IsEmpty |> Should.beTrue
+    Should.beTrue { PostalAddress.Default with City = " "; Country = " "; StreetName = " " }.IsEmpty
 
   [<TestMethod>]
   member _.FromJson() =

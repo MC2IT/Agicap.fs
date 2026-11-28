@@ -71,5 +71,10 @@
 		<Compile Include="Organizations/EntityApi.fs" />
 		<Compile Include="Organizations/Organization.fs" />
 		<Compile Include="Organizations/OrganizationApi.fs" />
+
+		<Compile Include="Suppliers/Contact.fs" />
+		<Compile Include="Suppliers/CursorPaginatedList.fs" />
+		<Compile Include="Suppliers/LegalAddress.fs" />
+		<Compile Include="Suppliers/Supplier.fs" />
 	</ItemGroup>
 </Project>

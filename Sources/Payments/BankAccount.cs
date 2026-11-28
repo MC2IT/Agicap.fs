@@ -1,5 +1,6 @@
 namespace Mc2it.Agicap.Payments
 
+open System
 open System.Text.Json.Serialization
 
 /// Represents the bank account of a beneficiary.
@@ -23,13 +24,13 @@ type BankAccount =
 
     /// Value indicating whether this bank account is empty.
     [<JsonIgnore>]
-    public bool IsEmpty =>
-      string.IsNullOrWhiteSpace(BankName) &&
-      string.IsNullOrWhiteSpace(Bic) &&
-      string.IsNullOrWhiteSpace(Country) &&
-      string.IsNullOrWhiteSpace(Identifier) &&
-      string.IsNullOrWhiteSpace(IntermediaryBankBic) &&
-      string.IsNullOrWhiteSpace(LocalClearingCode);
+    member this.IsEmpty: bool =
+      String.IsNullOrWhiteSpace this.BankName) &&
+      String.IsNullOrWhiteSpace this.Bic) &&
+      String.IsNullOrWhiteSpace this.Country) &&
+      String.IsNullOrWhiteSpace this.Identifier) &&
+      String.IsNullOrWhiteSpace this.IntermediaryBankBic) &&
+      String.IsNullOrWhiteSpace this.LocalClearingCode);
 
     /// The bank identifier code (BIC) of the intermediary bank processing the payments.
     [<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
