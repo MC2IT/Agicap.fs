@@ -2,7 +2,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal
 
 open System.Text.Json
 
-/// Tests the features of the `LinkedEntry` class.
+/// Tests the features of the `LinkedEntry` record.
 [<TestClass>]
 type LinkedEntryTests() =
 
