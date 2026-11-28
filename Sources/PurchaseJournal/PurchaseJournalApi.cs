@@ -1,8 +1,7 @@
 namespace Mc2it.Agicap.PurchaseJournal;
 
 /// Manages the purchase journal.
-/// <param name="client">The Agicap API client.</param>
-type PurchaseJournalApi(Client client) {
+type PurchaseJournalApi(client: Client) =
 
 	/// Gets a new API client for the accounting purchases of the entity with the specified identifier.
 	/// <param name="entityId">The entity identifier.</param>

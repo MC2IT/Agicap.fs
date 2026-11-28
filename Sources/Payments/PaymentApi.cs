@@ -1,8 +1,7 @@
 namespace Mc2it.Agicap.Payments;
 
 /// Manages the payments.
-/// <param name="client">The Agicap API client.</param>
-type PaymentApi(Client client) {
+type PaymentApi(client: Client) =
 
 	/// Gets a new API client for the beneficiaries of the entity with the specified identifier.
 	/// <param name="entityId">The entity identifier.</param>

@@ -1,8 +1,7 @@
 namespace Mc2it.Agicap.ChartOfAccounts
 
 /// Manages the chart of accounts.
-/// <param name="client">The Agicap API client.</param>
-type ChartOfAccountsApi(Client client) {
+type ChartOfAccountsApi(client: Client) =
 
   /// Gets a new API client for the accounting accounts of the entity with the specified identifier.
   /// <param name="entityId">The entity identifier.</param>

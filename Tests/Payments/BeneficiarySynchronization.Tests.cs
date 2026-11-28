@@ -13,7 +13,7 @@ type BeneficiarySynchronizationTests() =
 		let synchronization = nonNull (JsonSerializer.Deserialize<BeneficiarySynchronization>(json, JsonSerializerOptions.Web))
 
 		synchronization.CreatedAt.Date |> Should.be date);
-		synchronization.Errors.Count |> Should.be 1);
+		synchronization.Errors.Count |> Should.be 1
 		synchronization.FinishedAt?.Date |> Should.be date);
 		synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
 		synchronization.SyncId |> Should.be (Guid "3c648676-e07e-4aca-8e63-ce0802221b57"));

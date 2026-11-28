@@ -3,12 +3,11 @@ namespace Mc2it.Agicap.ChartOfAccounts
 open System.Net.Http.Json
 
 /// Manages the third-parties of the chart of accounts.
-/// <param name="client">The Agicap API client.</param>
 /// <param name="entityId">The entity identifier.</param>
-type ThirdPartyApi(Client client, int entityId) {
+type ThirdPartyApi(client: Client, int entityId) {
 
   /// The relative URI of the API endpoint.
-  private readonly string requestUri = $"chart-of-accounts/v1/entities/{entityId}/third-parties";
+  let requestUri = $"chart-of-accounts/v1/entities/{entityId}/third-parties";
 
   /// Creates new third-parties.
   /// <param name="thirdParties">The third-parties to create.</param>
@@ -16,7 +15,7 @@ type ThirdPartyApi(Client client, int entityId) {
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   /// <returns>Metrics about the import of third-parties.</returns>
   public ImportResponse Create(IEnumerable<ThirdParty> thirdParties, Guid? importId = null) =>
-    CreateAsync(thirdParties, importId, cancellationToken).GetAwaiter().GetResult();
+    CreateAsync(thirdParties, importId, cancellationToken) |> Async.RunSynchronouslyImmediate;
 
   /// Creates new third-parties.
   /// <param name="thirdParties">The third-parties to create.</param>
@@ -33,13 +32,13 @@ type ThirdPartyApi(Client client, int entityId) {
   /// <param name="thirdParties">The third-parties to delete.</param>
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   public void Delete(IEnumerable<ThirdParty> thirdParties) =>
-    AsyncDelete(thirdParties.Select(thirdParty => thirdParty.ThirdPartyCode), cancellationToken).GetAwaiter().GetResult();
+    AsyncDelete(thirdParties.Select(thirdParty => thirdParty.ThirdPartyCode), cancellationToken) |> Async.RunSynchronouslyImmediate;
 
   /// Deletes the third-parties with the specified codes.
   /// <param name="thirdPartyCodes">The codes of third-parties to delete.</param>
   /// <param name="cancellationToken">The token to cancel the operation.</param>
   public void Delete(IEnumerable<string> thirdPartyCodes) =>
-    AsyncDelete(thirdPartyCodes, cancellationToken).GetAwaiter().GetResult();
+    AsyncDelete(thirdPartyCodes, cancellationToken) |> Async.RunSynchronouslyImmediate;
 
   /// Deletes the specified third-parties.
   /// <param name="thirdParties">The third-parties to delete.</param>

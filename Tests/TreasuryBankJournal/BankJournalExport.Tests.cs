@@ -11,9 +11,9 @@ type BankJournalExportTests() =
 		let json = Path.Join(AppContext.BaseDirectory, "../Resources/TreasuryBankJournal/BankJournalExport.json") |> File.ReadAllText
 		let bankJournalExport = nonNull (JsonSerializer.Deserialize<BankJournalExport>(json, JsonSerializerOptions.Web))
 
-		bankJournalExport.BankJournalExportIndexInYear |> Should.be 1);
+		bankJournalExport.BankJournalExportIndexInYear |> Should.be 1
 		bankJournalExport.EntityName |> Should.be "Contoso");
-		bankJournalExport.Entries.Count |> Should.be 1);
+		bankJournalExport.Entries.Count |> Should.be 1
 		bankJournalExport.ExportId |> Should.be (Guid "7397d1b5-d76d-43d2-a153-2bcff5e57455"));
 		bankJournalExport.Year |> Should.be 2024);
 	}
@@ -47,9 +47,9 @@ type BankJournalExportSummaryTests() =
 
 		exportSummary.ExportDateUtc |> Should.be DateTime(2026, 6, 25, 8, 14, 52, DateTimeKind.Utc));
 		exportSummary.ExportId.ShouldNotBe(Guid.Empty);
-		exportSummary.ExportIndexInYear |> Should.be 1);
+		exportSummary.ExportIndexInYear |> Should.be 1
 		exportSummary.ExportYear |> Should.be 2026);
-		exportSummary.IndexInYearOfFirstEntryInBankJournal |> Should.be 1);
+		exportSummary.IndexInYearOfFirstEntryInBankJournal |> Should.be 1
 		exportSummary.IndexInYearOfLastEntryInBankJournal |> Should.be 5);
 		exportSummary.NumberOfEntries |> Should.be 5);
 	}

@@ -3,18 +3,17 @@ namespace Mc2it.Agicap.PurchaseJournal;
 open System.Globalization
 
 /// Manages the accounting purchases of the purchase journal.
-/// <param name="client">The Agicap API client.</param>
 /// <param name="entityId">The entity identifier.</param>
-type AccountingPurchaseApi(Client client, int entityId) {
+type AccountingPurchaseApi(client: Client, int entityId) {
 
 	/// The relative URI of the API endpoint.
-	private readonly string requestUri = $"purchase-journal/v1/entities/{entityId}/accounting-purchases";
+	let requestUri = $"purchase-journal/v1/entities/{entityId}/accounting-purchases";
 
 	/// Notifies Agicap that the specified purchase journal entries were not correctly imported in the client accounting system.
 	/// <param name="entriesNotImported">The purchase journal entries to mark as not imported.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	public void MarkAsNotImported(IEnumerable<NotImportedEntry> entriesNotImported) =>
-		MarkAsNotImportedAsync(entriesNotImported, cancellationToken).GetAwaiter().GetResult();
+		MarkAsNotImportedAsync(entriesNotImported, cancellationToken) |> Async.RunSynchronouslyImmediate;
 
 	/// Notifies Agicap that the specified purchase journal entries were not correctly imported in the client accounting system.
 	/// <param name="entriesNotImported">The purchase journal entries to mark as not imported.</param>
@@ -31,7 +30,7 @@ type AccountingPurchaseApi(Client client, int entityId) {
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The entries of the purchase journal.</returns>
 	public PaginatedList<PurchaseJournalEntry> ReadAll(DateTime? lastSynchronizationDate = null, int? pageNumber = null, int? pageSize = null, string? include = null) =>
-		ReadAllAsync(lastSynchronizationDate, pageNumber, pageSize, include, cancellationToken).GetAwaiter().GetResult();
+		ReadAllAsync(lastSynchronizationDate, pageNumber, pageSize, include, cancellationToken) |> Async.RunSynchronouslyImmediate;
 
 	/// Fetches the entries of the purchase journal.
 	/// <param name="lastSynchronizationDate">The date of the last synchronization.</param>
@@ -41,7 +40,7 @@ type AccountingPurchaseApi(Client client, int entityId) {
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The entries of the purchase journal.</returns>
 	public Async<PaginatedList<PurchaseJournalEntry>> ReadAllAsync(DateTime? lastSynchronizationDate = null, int? pageNumber = null, int? pageSize = null, string? include = null) {
-		let queryString = new Dictionary<string, object?> {
+		let queryString = dict [
 			["Include"] = include,
 			["LastSynchronizationDate"] = lastSynchronizationDate?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
 			["PageNumber"] = pageNumber,

@@ -1,12 +1,11 @@
 namespace Mc2it.Agicap.ChartOfAccounts
 
 /// Tests the features of the `AccountingAccountApi` class.
-/// <param name="testContext">The test context.</param>
 [<TestClass; CICondition(ConditionMode.Exclude)>]
-type AccountingAccountApiTests(TestContext testContext) {
+type AccountingAccountApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly AccountingAccountApi api = Fixtures.CreateClient().ChartOfAccounts.AccountingAccounts(Fixtures.EntityId);
+	private readonly AccountingAccountApi api = Fixtures.createClient().ChartOfAccounts.AccountingAccounts(Fixtures.EntityId);
 
 	[<TestMethod>]
 	public void CreateUpdateDelete() {
@@ -19,8 +18,8 @@ type AccountingAccountApiTests(TestContext testContext) {
 		};
 
 		// It should create or update the specified accounting account.
-		let importResponse = api.Create(accountingAccounts, cancellationToken: testContext.CancellationToken);
-		while (importResponse.ImportStatus == ImportStatus.Started) {
+		let importResponse = api.Create(accountingAccounts, );
+		while (importResponse.ImportStatus = ImportStatus.Started) {
 			Thread.Sleep(2_500);
 			importResponse = api.Create(accountingAccounts, importResponse.ImportId, testContext.CancellationToken);
 		}

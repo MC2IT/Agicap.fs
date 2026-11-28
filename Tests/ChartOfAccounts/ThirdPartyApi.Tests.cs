@@ -1,12 +1,11 @@
 namespace Mc2it.Agicap.ChartOfAccounts
 
 /// Tests the features of the `ThirdPartyApi` class.
-/// <param name="testContext">The test context.</param>
 [<TestClass; CICondition(ConditionMode.Exclude)>]
-type ThirdPartyApiTests(TestContext testContext) {
+type ThirdPartyApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly ThirdPartyApi api = Fixtures.CreateClient().ChartOfAccounts.ThirdParties(Fixtures.EntityId);
+	private readonly ThirdPartyApi api = Fixtures.createClient().ChartOfAccounts.ThirdParties(Fixtures.EntityId);
 
 	[TestMethod, Timeout(30_000, CooperativeCancellation = true)]
 	public void CreateUpdateDelete() {
@@ -19,8 +18,8 @@ type ThirdPartyApiTests(TestContext testContext) {
 		};
 
 		// It should create or update the specified third-party.
-		let importResponse = api.Create(thirdParties, cancellationToken: testContext.CancellationToken);
-		while (importResponse.ImportStatus == ImportStatus.Started) {
+		let importResponse = api.Create(thirdParties, );
+		while (importResponse.ImportStatus = ImportStatus.Started) {
 			Thread.Sleep(2_500);
 			importResponse = api.Create(thirdParties, importResponse.ImportId, testContext.CancellationToken);
 		}

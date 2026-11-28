@@ -1,12 +1,11 @@
 namespace Mc2it.Agicap.Payments;
 
 /// Tests the features of the `BeneficiarySynchronizationApi` class.
-/// <param name="testContext">The test context.</param>
 [<TestClass; CICondition(ConditionMode.Exclude)>]
-type BeneficiarySynchronizationApiTests(TestContext testContext) {
+type BeneficiarySynchronizationApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly BeneficiarySynchronizationApi api = Fixtures.CreateClient().Payments.Beneficiaries(Fixtures.EntityId).Synchronization;
+	private readonly BeneficiarySynchronizationApi api = Fixtures.createClient().Payments.Beneficiaries(Fixtures.EntityId).Synchronization;
 
 	[<TestMethod>]
 	public void Create() {
@@ -23,9 +22,9 @@ type BeneficiarySynchronizationApiTests(TestContext testContext) {
 	public void Read() {
 		let syncId = Guid("3c648676-e07e-4aca-8e63-ce0802221b57");
 
-		let synchronization = api.Read(syncId, cancellationToken: testContext.CancellationToken);
+		let synchronization = api.Read(syncId, );
 		synchronization.CreatedAt.Date |> Should.be DateTime(2026, 8, 3, 0, 0, 0, DateTimeKind.Utc));
-		synchronization.Errors.Count |> Should.be 1);
+		synchronization.Errors.Count |> Should.be 1
 		synchronization.Status |> Should.be BeneficiarySynchronizationStatus.CompletedWithErrors);
 		synchronization.SyncId |> Should.be syncId);
 

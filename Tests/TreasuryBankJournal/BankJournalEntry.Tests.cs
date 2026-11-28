@@ -25,7 +25,7 @@ type BankJournalEntryTests() =
 		bankJournalEntry.EntryMemo |> Should.be None
 		bankJournalEntry.ExchangeRate |> Should.be None
 		bankJournalEntry.ExportEntryReference |> Should.be "0o00001l");
-		bankJournalEntry.IndexInExport |> Should.be 1);
+		bankJournalEntry.IndexInExport |> Should.be 1
 		bankJournalEntry.IndexInYear |> Should.be 57);
 		bankJournalEntry.JournalCode |> Should.be "SG1");
 		bankJournalEntry.Name |> Should.be "ACME Payment");

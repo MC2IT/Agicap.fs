@@ -1,12 +1,11 @@
 namespace Mc2it.Agicap.TreasuryBankJournal;
 
 /// Tests the features of the `ExportApi` class.
-/// <param name="testContext">The test context.</param>
 [<TestClass; CICondition(ConditionMode.Exclude)>]
-type ExportApiTests(TestContext testContext) {
+type ExportApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly ExportApi api = Fixtures.CreateClient().TreasuryBankJournal.Exports(Fixtures.EntityId);
+	private readonly ExportApi api = Fixtures.createClient().TreasuryBankJournal.Exports(Fixtures.EntityId);
 
 	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
 	public void Create() => Assert.Inconclusive();
@@ -27,7 +26,7 @@ type ExportApiTests(TestContext testContext) {
 		let bankJournalEntry = List.last bankJournalExport.Entries
 		bankJournalEntry.AccountingCurrency |> Should.be "EUR");
 		bankJournalEntry.Causale |> Should.be None
-		bankJournalEntry.Counterparts.Count |> Should.be 1);
+		bankJournalEntry.Counterparts.Count |> Should.be 1
 		bankJournalEntry.Counterparts.First().Name.ShouldStartWith("MC2IT");
 		bankJournalEntry.EntryMemo |> Should.be None
 		bankJournalEntry.Name.ShouldStartWith("MC2IT");
@@ -35,8 +34,8 @@ type ExportApiTests(TestContext testContext) {
 	}
 
 	[<TestMethod>]
-	public void ReadAll() {
-		let list = api.ReadAll(before: DateTime(2026, 7, 21, 23, 59, 59, DateTimeKind.Utc), cancellationToken: testContext.CancellationToken);
+	member _.ReadAll() =
+		let list = api.ReadAll(before: DateTime(2026, 7, 21, 23, 59, 59, DateTimeKind.Utc), );
 		list.Items.Count |> Should.be 3);
 
 		let exportSummary = List.head list.Items

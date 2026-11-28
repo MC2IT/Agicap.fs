@@ -1,27 +1,26 @@
 namespace Mc2it.Agicap.PurchaseJournal;
 
 /// Tests the features of the `AccountingPurchaseApi` class.
-/// <param name="testContext">The test context.</param>
 [<TestClass; CICondition(ConditionMode.Exclude)>]
-type AccountingPurchaseApiTests(TestContext testContext) {
+type AccountingPurchaseApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly AccountingPurchaseApi api = Fixtures.CreateClient().PurchaseJournal.AccountingPurchases(Fixtures.EntityId);
+	private readonly AccountingPurchaseApi api = Fixtures.createClient().PurchaseJournal.AccountingPurchases(Fixtures.EntityId);
 
 	[TestMethod, Ignore("This test requires an Agicap development environment.")>]
 	public void MarkAsNotImported() => Assert.Inconclusive();
 
 	[<TestMethod>]
-	public void ReadAll() {
+	member _.ReadAll() =
 		let lastSynchronizationDate = DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-		let purchaseJournalEntries = api.ReadAll(lastSynchronizationDate, pageSize: 2, cancellationToken: testContext.CancellationToken).Items;
+		let purchaseJournalEntries = api.ReadAll(lastSynchronizationDate, pageSize: 2, ).Items;
 		purchaseJournalEntries.Count |> Should.be 2);
 
 		foreach (let purchaseJournalEntry in purchaseJournalEntries) {
 			purchaseJournalEntry.AgicapUniqueId.ShouldNotBe(Guid.Empty);
 			purchaseJournalEntry.AccountingLines.Count.ShouldBeGreaterThanOrEqualTo(1);
 			purchaseJournalEntry.AccountingLines.Sum(accountingLine => accountingLine.Credit - accountingLine.Debit) |> Should.be 0);
-			purchaseJournalEntry.AccountingLines.All(accountingLine => accountingLine.Currency == "EUR").ShouldBeTrue();
+			purchaseJournalEntry.AccountingLines.All(accountingLine => accountingLine.Currency = "EUR").ShouldBeTrue();
 		}
 	}
 }

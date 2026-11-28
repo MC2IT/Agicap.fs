@@ -3,12 +3,11 @@ namespace Mc2it.Agicap.Payments;
 open System.Net
 
 /// Tests the features of the `BeneficiaryApi` class.
-/// <param name="testContext">The test context.</param>
 [<TestClass; CICondition(ConditionMode.Exclude)>]
-type BeneficiaryApiTests(TestContext testContext) {
+type BeneficiaryApiTests() =
 
 	/// The client used to query the Agicap API.
-	private readonly BeneficiaryApi api = Fixtures.CreateClient().Payments.Beneficiaries(Fixtures.EntityId);
+	private readonly BeneficiaryApi api = Fixtures.createClient().Payments.Beneficiaries(Fixtures.EntityId);
 
 	[<TestMethod>]
 	public void CreateUpdateDelete() {
@@ -40,8 +39,8 @@ type BeneficiaryApiTests(TestContext testContext) {
 	public void DeleteAll() => Assert.Inconclusive();
 
 	[<TestMethod>]
-	public void ReadAll() {
-		let list = api.ReadAll(cancellationToken: testContext.CancellationToken);
+	member _.ReadAll() =
+		let list = api.ReadAll();
 		list.Count.ShouldBeGreaterThan(1);
 
 		let beneficiary = list.Single(item => item.Name.StartsWith("Agicap", StringComparison.InvariantCultureIgnoreCase));
