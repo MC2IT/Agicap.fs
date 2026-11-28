@@ -3,7 +3,7 @@
 open System.Globalization
 open System.Text.Json.Serialization
 
-///	Represents an entry of the Agicap treasury bank journal.
+/// Represents an entry of the Agicap treasury bank journal.
 type BankJournalEntry {
 
 	/// An optional ERP-specific external identifier for the bank accounting account.

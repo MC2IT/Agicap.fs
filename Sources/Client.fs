@@ -1,4 +1,5 @@
 namespace Mc2it.Agicap
+// fsharplint:disable MaxCharactersOnLine
 
 open Mc2it.Agicap.Authentication
 open System
@@ -64,15 +65,16 @@ type Client(credential: NetworkCredential) =
   /// Generates a new access token for the given delegated permissions.
   member this.AsyncAuthenticate(?scopes: string array): Async<Result<AccessToken, HttpRequestException>> = async {
     let oauthScopes = defaultArg scopes [||]
-    use request = this.NewHttpRequest(HttpMethod.Post, "auth/v1/token", content = new FormUrlEncodedContent(dict [
+    let content = dict [
       "client_id", this.Credential.UserName
       "client_secret", this.Credential.Password
       "grant_type", "client_credentials"
       "scope", (if oauthScopes.Length > 0 then oauthScopes else this.DefaultScopes) |> String.concat " "
-    ]))
+    ]
 
     try
       let! cancellationToken = Async.CancellationToken
+      use request = this.NewHttpRequest(HttpMethod.Post, "auth/v1/token", content = new FormUrlEncodedContent(content))
       use! response = httpClient.SendAsync(request, cancellationToken) |> Async.Await
       do! Client.EnsureSuccessStatusCode response |> Async.ignore<HttpResponseMessage>
 
@@ -164,8 +166,8 @@ type Client(credential: NetworkCredential) =
     let queryString = HttpUtility.ParseQueryString ""
     match parameters with
     | None -> ()
-    | Some collection -> collection |> Seq.iter (fun parameter ->
-      queryString.Add(parameter.Key, match parameter.Value with None -> null | Some value -> string value))
+    | Some collection ->
+      collection |> Seq.iter (fun param -> queryString.Add(param.Key, match param.Value with None -> null | Some value -> string value))
 
     queryString
 

@@ -18,8 +18,8 @@ type PaginationTests() =
 
     pagination.CurrentPageItemsCount |> Should.be 18
     pagination.CurrentPageNumber |> Should.be 2
-    pagination.HasNextPage |> Should.beFalse
-    pagination.HasPreviousPage |> Should.beTrue
+    Should.beFalse pagination.HasNextPage
+    Should.beTrue pagination.HasPreviousPage
     pagination.PagesCount |> Should.be 2
     pagination.PageSize |> Should.be 33
     pagination.TotalItemsCount |> Should.be 51

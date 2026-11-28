@@ -1,6 +1,6 @@
 namespace Mc2it.Agicap.TreasuryBankJournal;
 
-///	Represents a custom field.
+/// Represents a custom field.
 type CustomField {
 
 	/// The field name.

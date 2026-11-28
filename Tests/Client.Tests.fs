@@ -12,19 +12,19 @@ type ClientTests() =
   member _.Authenticate() =
     // It should return a new access token.
     use client = Fixtures.createClient()
-    client.IsAuthenticated |> Should.beFalse
+    Should.beFalse client.IsAuthenticated
 
     let scopes = [| "agicap:public-api"; "public-api:manage-payment-beneficiaries"; "public-api:manage-suppliers" |]
     match client.Authenticate scopes with
     | Error _ as result -> Should.beFalse result.IsError
     | Ok accessToken ->
-      client.IsAuthenticated |> Should.beTrue
-      accessToken.HasExpired |> Should.beFalse
+      Should.beTrue client.IsAuthenticated
+      Should.beFalse accessToken.HasExpired
       accessToken.Scopes |> Should.beSequence scopes
       accessToken.Type |> Should.be "Bearer"
       accessToken.Value |> Should.matchRegex (Regex @"^[A-Z\d]{64,}")
 
     // It should throw an exception when the credentials are invalid.
     use client = new Client("FooBar", "BazQux")
-    client.Authenticate().IsError |> Should.beTrue
-    client.IsAuthenticated |> Should.beFalse
+    Should.beTrue (client.Authenticate().IsError)
+    Should.beFalse client.IsAuthenticated

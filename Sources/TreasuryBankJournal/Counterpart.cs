@@ -3,7 +3,7 @@ namespace Mc2it.Agicap.TreasuryBankJournal;
 open System.Globalization
 open System.Text.Json.Serialization
 
-///	Represents a counterpart in an Agicap treasury bank journal.
+/// Represents a counterpart in an Agicap treasury bank journal.
 type Counterpart {
 
 	/// An optional ERP-specific external identifier for the bank accounting account.

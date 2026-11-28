@@ -3,7 +3,7 @@ namespace Mc2it.Agicap.Authentication
 open System
 open System.Text.Json.Serialization
 
-///	Represents an OAuth token and its metadata.
+/// Represents an OAuth token and its metadata.
 type AccessToken() =
 
   /// The time when this token expires.
