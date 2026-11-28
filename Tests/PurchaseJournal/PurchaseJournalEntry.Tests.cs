@@ -1,6 +1,6 @@
 namespace Mc2it.Agicap.PurchaseJournal;
 
-using System.Globalization;
+open System.Globalization
 open System.Text.Json
 
 /// Tests the features of the `PurchaseJournalEntry` class.
@@ -23,7 +23,7 @@ type PurchaseJournalEntryTests() =
 		purchaseJournalEntry.Note |> Should.be "OVH invoice for december");
 		purchaseJournalEntry.OrderNumbers |> Should.be ["20241216"]);
 		purchaseJournalEntry.OriginalFileExtension |> Should.be "pdf");
-		purchaseJournalEntry.OriginalFileUrl |> Should.be new Uri("https://agicap.com/invoice1.pdf"));
+		purchaseJournalEntry.OriginalFileUrl |> Should.be Uri("https://agicap.com/invoice1.pdf"));
 		purchaseJournalEntry.PaymentMethod |> Should.be PaymentMethod.DebitCard);
 		purchaseJournalEntry.PerformanceDate |> Should.be DateTime.Parse("2024-12-16T00:00:00", CultureInfo.InvariantCulture));
 		purchaseJournalEntry.PrepaidExpenseEndDate |> Should.be DateTime.Parse("2024-12-16", CultureInfo.InvariantCulture));

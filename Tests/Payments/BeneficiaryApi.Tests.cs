@@ -1,6 +1,6 @@
 namespace Mc2it.Agicap.Payments;
 
-using System.Net;
+open System.Net
 
 /// Tests the features of the `BeneficiaryApi` class.
 /// <param name="testContext">The test context.</param>

@@ -1,6 +1,6 @@
 namespace Mc2it.Agicap
 
-// open Mc2it.Agicap.Authentication
+open Mc2it.Agicap.Authentication
 open System
 
 /// Provides common objects for the API tests.
@@ -19,7 +19,8 @@ module Fixtures =
     | NonNull value -> Guid.Parse value
 
   /// Creates a new API client for testing.
-  // public static Client CreateClient() => new(
-  //   Environment.GetEnvironmentVariable("AGICAP_CLIENT_ID") ?? "FooBar",
-  //   Environment.GetEnvironmentVariable("AGICAP_CLIENT_SECRET") ?? "BazQux"
-  // ) { DefaultScopes = [.. Scopes.All] }
+  let createClient() = new Client(
+    Environment.GetEnvironmentVariable "AGICAP_CLIENT_ID" |> defaultIfNull "FooBar",
+    Environment.GetEnvironmentVariable "AGICAP_CLIENT_SECRET" |> defaultIfNull "BazQux",
+    DefaultScopes = Scopes.All
+  )

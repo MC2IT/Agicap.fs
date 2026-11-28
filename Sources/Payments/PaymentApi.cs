@@ -13,5 +13,5 @@ type PaymentApi(Client client) {
 	/// <param name="entityId">The entity identifier.</param>
 	/// <returns>The API client for the payment files of the specified entity.</returns>
 	/// <exception cref="NotImplementedException">This API is not implemented.</exception>
-	public object PaymentFiles(int entityId) => throw new NotImplementedException();
+	public object PaymentFiles(int entityId) => raise (NotImplementedException();
 }

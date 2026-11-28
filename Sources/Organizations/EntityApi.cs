@@ -13,7 +13,7 @@ type EntityApi(Client client, Guid organizationId) {
 	/// <param name="pageSize">The number of elements per page.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The entity list.</returns>
-	public PaginatedList<Entity> ReadAll(int? pageNumber = null, int? pageSize = null, CancellationToken cancellationToken = default) =>
+	public PaginatedList<Entity> ReadAll(int? pageNumber = null, int? pageSize = null) =>
 		ReadAllAsync(pageNumber, pageSize, cancellationToken).GetAwaiter().GetResult();
 
 	/// Fetches the entity list.
@@ -21,12 +21,12 @@ type EntityApi(Client client, Guid organizationId) {
 	/// <param name="pageSize">The number of elements per page.</param>
 	/// <param name="cancellationToken">The token to cancel the operation.</param>
 	/// <returns>The entity list.</returns>
-	public async Task<PaginatedList<Entity>> ReadAllAsync(int? pageNumber = null, int? pageSize = null, CancellationToken cancellationToken = default) {
+	public Async<PaginatedList<Entity>> ReadAllAsync(int? pageNumber = null, int? pageSize = null) {
 		let queryString = new Dictionary<string, object?> {
 			["pageNumber"] = pageNumber,
 			["pageSize"] = pageSize
 		};
 
-		return await client.GetAsync<PaginatedList<Entity>>(requestUri, queryString, cancellationToken);
+		return! client.AsyncGet<PaginatedList<Entity>>(requestUri, queryString, cancellationToken);
 	}
 }

@@ -7,6 +7,6 @@ type CursorPaginatedList<T> {
 	/// The list items.
 	public List<T> Items { get; set; } = [];
 
-	/// A cursor to pass back to fetch the next page, or <see langword="null"/> when the last page is reached.
+	/// A cursor to pass back to fetch the next page, or `null` when the last page is reached.
 	public string? NextCursor { get; set; }
 }

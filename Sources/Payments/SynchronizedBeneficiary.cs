@@ -73,7 +73,7 @@ type SynchronizedBeneficiary() {
 	[<JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)>]
 	public List<string>? SupplierErpIds { get; set; }
 
-	/// Creates a new synchronized beneficiary from the specified <see cref="Beneficiary"/>.
+	/// Creates a new synchronized beneficiary from the specified `Beneficiary`.
 	/// <param name="erpId">The identifier of the beneficiary in the ERP software.</param>
 	/// <param name="beneficiary">The beneficiary providing the properties of the instance to create.</param>
 	public SynchronizedBeneficiary(string erpId, Beneficiary beneficiary): this() {

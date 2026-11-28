@@ -38,16 +38,16 @@ type BankJournalExportSummary {
 	/// The unique ID of the export.
 	public Guid ExportId { get; set; }
 
-	/// The index of the bank journal export in the <see cref="ExportYear"/> (starts at 1).
+	/// The index of the bank journal export in the `ExportYear` (starts at 1).
 	public int ExportIndexInYear { get; set => field = Math.Max(1, value); } = 1;
 
 	/// The year the export was done.
 	public int ExportYear { get; set; }
 
-	/// The index in <see cref="ExportYear"/> of the first entry in the bank journal export (starts at 1).
+	/// The index in `ExportYear` of the first entry in the bank journal export (starts at 1).
 	public int IndexInYearOfFirstEntryInBankJournal { get; set => field = Math.Max(1, value); } = 1;
 
-	/// The index in <see cref="ExportYear"/> of the last entry in the bank journal export (starts at 1).
+	/// The index in `ExportYear` of the last entry in the bank journal export (starts at 1).
 	public int IndexInYearOfLastEntryInBankJournal { get; set => field = Math.Max(1, value); } = 1;
 
 	/// The number of entries in the bank journal export.

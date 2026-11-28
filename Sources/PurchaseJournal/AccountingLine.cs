@@ -1,6 +1,6 @@
 namespace Mc2it.Agicap.PurchaseJournal;
 
-using System.Globalization;
+open System.Globalization
 open System.Text.Json.Serialization
 
 /// Represents an accounting line of a purchase journal.
@@ -40,10 +40,10 @@ type AccountingLine {
 	public decimal Debit { get; set; }
 
 	/// The identifier of the line item for invoice accounting purchase typology.
-	/// <see langword="null"/> for lines of type <see cref="AccountingLineAccountType.SupplierAccount"/>.
+	/// `null` for lines of type `AccountingLineAccountType.SupplierAccount`.
 	public Guid? LineItemId { get; set; }
 
-	/// The tax key of VAT account if the <see cref="AccountType"/> is <see cref="AccountingLineAccountType.VatAccount"/>.
+	/// The tax key of VAT account if the `AccountType` is `AccountingLineAccountType.VatAccount`.
 	public string? TaxKey { get; set; }
 
 	/// The label for the supplier account.
@@ -53,7 +53,7 @@ type AccountingLine {
 	public string Type { get; set; } = "G";
 
 	/// The name of the VAT account (or of the reverse charge for reverse-charge entries).
-	/// <see langword="null"/> for lines of type <see cref="AccountingLineAccountType.SupplierAccount"/>.
+	/// `null` for lines of type `AccountingLineAccountType.SupplierAccount`.
 	public string? VatAccountName { get; set; }
 }
 

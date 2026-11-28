@@ -1,6 +1,6 @@
 ﻿namespace Mc2it.Agicap.TreasuryBankJournal;
 
-using System.Globalization;
+open System.Globalization
 open System.Text.Json.Serialization
 
 ///	Represents an entry of the Agicap treasury bank journal.

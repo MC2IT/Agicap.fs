@@ -16,7 +16,7 @@ type PurchaseJournalEntry {
 	public DateTime? DueDate { get; set; }
 
 	/// The enriched invoice data.
-	public object? InvoiceInformation => throw new NotImplementedException();
+	public object? InvoiceInformation => raise (NotImplementedException();
 
 	/// The reference number of the document.
 	public string InvoiceOrReceiptNumber { get; set; } = "";
@@ -46,7 +46,7 @@ type PurchaseJournalEntry {
 	public DateTime? PrepaidExpenseStartDate { get; set; }
 
 	/// The ERP external identifier of the supplier.
-	/// <see langword="null"/> for anything other than an invoice or credit note, or when the supplier has no <see cref="Suppliers.Supplier.ErpId"/>.
+	/// `null` for anything other than an invoice or credit note, or when the supplier has no `Suppliers.Supplier.ErpId`.
 	public string? SupplierErpExternalId { get; set; }
 
 	/// The name of the supplier.
