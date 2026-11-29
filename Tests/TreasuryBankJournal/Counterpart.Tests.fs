@@ -16,24 +16,22 @@ type CounterpartTests() =
     let counterpart = nonNull (JsonSerializer.Deserialize<Counterpart>(json, JsonSerializerOptions.Web))
 
     counterpart.AccountingAccountExternalId |> Should.be None
-    counterpart.AccountingAccountNumber |> Should.be "140.0000");
-    counterpart.AccountingAccountType |> Should.be CounterpartAccountingAccountType.SUPPLIER);
-    counterpart.AccountingCurrency |> Should.be "USD");
-    counterpart.AnalyticalCodes |> Should.be new Dictionary<string, string>() { ["Country"] = "FR", ["Project"] = "Marketing" });
+    counterpart.AccountingAccountNumber |> Should.be "140.0000"
+    counterpart.AccountingAccountType |> Should.be SUPPLIER
+    counterpart.AccountingCurrency |> Should.be (Some "USD")
+    counterpart.AnalyticalCodes |> Should.beSequence (dict ["Country", "FR"; "Project", "Marketing"])
     counterpart.CreditInAccountingCurrency |> Should.be None
     counterpart.CreditInOriginalCurrency |> Should.be None
-    (counterpart.CustomFields ?? []).Count |> Should.be 2);
-    counterpart.DebitInAccountingCurrency |> Should.be 200_000);
-    counterpart.DebitInOriginalCurrency |> Should.be 300_000);
-    counterpart.Document |> Should.notBeNull();
+    counterpart.CustomFields |> Option.defaultValue [] |> _.Length |> Should.be 2
+    counterpart.DebitInAccountingCurrency |> Should.be (Some 200_000m)
+    counterpart.DebitInOriginalCurrency |> Should.be (Some 300_000m)
+    counterpart.Document |> Should.notBeNull
     counterpart.ExchangeRate |> Should.be None
-    counterpart.JournalCode |> Should.be "SG1");
+    counterpart.JournalCode |> Should.be (Some "SG1")
     counterpart.LinkedExportedEntry |> Should.be None
-    counterpart.Name |> Should.be "ACME Invoice 2");
-    counterpart.OriginalCurrency |> Should.be "EUR");
+    counterpart.Name |> Should.be "ACME Invoice 2"
+    counterpart.OriginalCurrency |> Should.be "EUR"
     counterpart.TaxKey |> Should.be None
-    counterpart.ThirdPartyCode |> Should.be "S23");
+    counterpart.ThirdPartyCode |> Should.be (Some "S23")
     counterpart.ThirdPartyExternalId |> Should.be None
-    counterpart.ThirdPartyName |> Should.be "Supplier 23");
-  }
-}
+    counterpart.ThirdPartyName |> Should.be (Some "Supplier 23")
