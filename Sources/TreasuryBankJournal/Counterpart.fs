@@ -6,13 +6,13 @@ open System.Text.Json.Serialization
 
 /// The accounting account type.
 type CounterpartAccountingAccountType =
-  | [<JsonPropertyNameAttribute "BANK">] Bank
-  | [<JsonPropertyNameAttribute "CLIENT">] Client
-  | [<JsonPropertyNameAttribute "EXPENSE">] Expense
-  | [<JsonPropertyNameAttribute "OTHER">] Other
-  | [<JsonPropertyNameAttribute "PRODUCT">] Product
-  | [<JsonPropertyNameAttribute "SUPPLIER">] Supplier
-  | [<JsonPropertyNameAttribute "VAT">] Vat
+  | [<JsonPropertyName "BANK">] Bank
+  | [<JsonPropertyName "CLIENT">] Client
+  | [<JsonPropertyName "EXPENSE">] Expense
+  | [<JsonPropertyName "OTHER">] Other
+  | [<JsonPropertyName "PRODUCT">] Product
+  | [<JsonPropertyName "SUPPLIER">] Supplier
+  | [<JsonPropertyName "VAT">] Vat
 
 /// Represents a counterpart in an Agicap treasury bank journal.
 type Counterpart =

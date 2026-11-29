@@ -5,15 +5,15 @@ open System.Text.Json.Serialization
 
 /// Defines the type of a document.
 type DocumentType =
-  | [<JsonPropertyNameAttribute "CLIENT_CREDIT_NOTE">] ClientCreditNote
-  | [<JsonPropertyNameAttribute "CLIENT_INVOICE">] ClientInvoice
-  | [<JsonPropertyNameAttribute "CLIENT_QUOTE">] ClientQuote
-  | [<JsonPropertyNameAttribute "OTHER">] Other
-  | [<JsonPropertyNameAttribute "PROFORMA_INVOICE">] ProformaInvoice
-  | [<JsonPropertyNameAttribute "PURCHASE_ORDER">] PurchaseOrder
-  | [<JsonPropertyNameAttribute "SALES_ORDER">] SalesOrder
-  | [<JsonPropertyNameAttribute "SUPPLIER_CREDIT_NOTE">] SupplierCreditNote
-  | [<JsonPropertyNameAttribute "SUPPLIER_INVOICE">] SupplierInvoice
+  | [<JsonPropertyName "CLIENT_CREDIT_NOTE">] ClientCreditNote
+  | [<JsonPropertyName "CLIENT_INVOICE">] ClientInvoice
+  | [<JsonPropertyName "CLIENT_QUOTE">] ClientQuote
+  | [<JsonPropertyName "OTHER">] Other
+  | [<JsonPropertyName "PROFORMA_INVOICE">] ProformaInvoice
+  | [<JsonPropertyName "PURCHASE_ORDER">] PurchaseOrder
+  | [<JsonPropertyName "SALES_ORDER">] SalesOrder
+  | [<JsonPropertyName "SUPPLIER_CREDIT_NOTE">] SupplierCreditNote
+  | [<JsonPropertyName "SUPPLIER_INVOICE">] SupplierInvoice
 
 /// Provides information about the document associated with a counterpart.
 type Document =

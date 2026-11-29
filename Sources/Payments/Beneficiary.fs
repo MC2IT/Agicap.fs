@@ -5,14 +5,14 @@ open System.Text.Json.Serialization
 
 /// Defines the uncertainty status of a beneficiary.
 type UncertaintyStatus =
-  | [<JsonPropertyNameAttribute "Irrelevant">] Irrelevant
-  | [<JsonPropertyNameAttribute "NotUncertain">] NotUncertain
-  | [<JsonPropertyNameAttribute "Uncertain">] Uncertain
+  | [<JsonPropertyName "Irrelevant">] Irrelevant
+  | [<JsonPropertyName "NotUncertain">] NotUncertain
+  | [<JsonPropertyName "Uncertain">] Uncertain
 
 /// Defines the validation status of a beneficiary.
 type ValidationStatus =
-  | [<JsonPropertyNameAttribute "PendingValidation">] PendingValidation
-  | [<JsonPropertyNameAttribute "Validated">] Validated
+  | [<JsonPropertyName "PendingValidation">] PendingValidation
+  | [<JsonPropertyName "Validated">] Validated
 
 /// Represents a beneficiary.
 type Beneficiary() =

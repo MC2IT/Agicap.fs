@@ -5,9 +5,9 @@ open System.Text.Json.Serialization
 
 /// Defines the status of an import of accounting accounts or third-parties.
 type ImportStatus =
-  | [<JsonPropertyNameAttribute "Started">] Started
-  | [<JsonPropertyNameAttribute "Failed">] Failed
-  | [<JsonPropertyNameAttribute "Done">] Done
+  | [<JsonPropertyName "Started">] Started
+  | [<JsonPropertyName "Failed">] Failed
+  | [<JsonPropertyName "Done">] Done
 
 /// Provides the summary of an import of accounting accounts or third-parties.
 type ImportSummary =

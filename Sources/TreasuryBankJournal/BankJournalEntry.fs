@@ -6,8 +6,8 @@ open System.Text.Json.Serialization
 
 /// Defines the type of a bank journal entry.
 type BankJournalEntryType =
-  | [<JsonPropertyNameAttribute "BANK">] Bank
-  | [<JsonPropertyNameAttribute "CASH_IN_TRANSIT">] CashInTransit
+  | [<JsonPropertyName "BANK">] Bank
+  | [<JsonPropertyName "CASH_IN_TRANSIT">] CashInTransit
 
 /// Represents an entry of the Agicap treasury bank journal.
 type BankJournalEntry =

@@ -7,9 +7,9 @@ open System.Text.Json.Serialization
 
 /// Defines the account type of an accounting line
 type AccountingLineAccountType =
-  | [<JsonPropertyNameAttribute "ExpenseAccount">] ExpenseAccount
-  | [<JsonPropertyNameAttribute "SupplierAccount">] SupplierAccount
-  | [<JsonPropertyNameAttribute "VatAccount">] VatAccount
+  | [<JsonPropertyName "ExpenseAccount">] ExpenseAccount
+  | [<JsonPropertyName "SupplierAccount">] SupplierAccount
+  | [<JsonPropertyName "VatAccount">] VatAccount
 
 /// Represents an accounting line of a purchase journal.
 type AccountingLine =

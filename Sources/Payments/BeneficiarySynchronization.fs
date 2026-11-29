@@ -6,25 +6,25 @@ open System.Text.Json.Serialization
 
 /// Represents an error that occurred during the synchronization of a beneficiary.
 type BeneficiarySynchronizationErrorCode =
-  | [<JsonPropertyNameAttribute "AccountNumberAlreadyUsed">] AccountNumberAlreadyUsed
-  | [<JsonPropertyNameAttribute "IncompletePostalAddress">] IncompletePostalAddress
-  | [<JsonPropertyNameAttribute "InvalidBankIdentifier">] InvalidBankIdentifier
-  | [<JsonPropertyNameAttribute "InvalidBic">] InvalidBic
-  | [<JsonPropertyNameAttribute "InvalidCountry">] InvalidCountry
-  | [<JsonPropertyNameAttribute "InvalidIban">] InvalidIban
-  | [<JsonPropertyNameAttribute "InvalidLocalClearingCode">] InvalidLocalClearingCode
-  | [<JsonPropertyNameAttribute "InvalidName">] InvalidName
-  | [<JsonPropertyNameAttribute "MissingBankCountry">] MissingBankCountry
-  | [<JsonPropertyNameAttribute "NameAlreadyUsed">] NameAlreadyUsed
-  | [<JsonPropertyNameAttribute "NameAndAccountNumberAlreadyUsed">] NameAndAccountNumberAlreadyUsed
-  | [<JsonPropertyNameAttribute "SupplierNotFound">] SupplierNotFound
-  | [<JsonPropertyNameAttribute "UnsupportedCountry">] UnsupportedCountry
+  | [<JsonPropertyName "AccountNumberAlreadyUsed">] AccountNumberAlreadyUsed
+  | [<JsonPropertyName "IncompletePostalAddress">] IncompletePostalAddress
+  | [<JsonPropertyName "InvalidBankIdentifier">] InvalidBankIdentifier
+  | [<JsonPropertyName "InvalidBic">] InvalidBic
+  | [<JsonPropertyName "InvalidCountry">] InvalidCountry
+  | [<JsonPropertyName "InvalidIban">] InvalidIban
+  | [<JsonPropertyName "InvalidLocalClearingCode">] InvalidLocalClearingCode
+  | [<JsonPropertyName "InvalidName">] InvalidName
+  | [<JsonPropertyName "MissingBankCountry">] MissingBankCountry
+  | [<JsonPropertyName "NameAlreadyUsed">] NameAlreadyUsed
+  | [<JsonPropertyName "NameAndAccountNumberAlreadyUsed">] NameAndAccountNumberAlreadyUsed
+  | [<JsonPropertyName "SupplierNotFound">] SupplierNotFound
+  | [<JsonPropertyName "UnsupportedCountry">] UnsupportedCountry
 
 /// Defines the status of a beneficiary synchronization.
 type BeneficiarySynchronizationStatus =
-  | [<JsonPropertyNameAttribute "Running">] Running
-  | [<JsonPropertyNameAttribute "Completed">] Completed
-  | [<JsonPropertyNameAttribute "CompletedWithErrors">] CompletedWithErrors
+  | [<JsonPropertyName "Running">] Running
+  | [<JsonPropertyName "Completed">] Completed
+  | [<JsonPropertyName "CompletedWithErrors">] CompletedWithErrors
 
 /// Represents an error that occurred during the synchronization of a beneficiary.
 type BeneficiarySynchronizationError =

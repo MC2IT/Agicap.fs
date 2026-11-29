@@ -5,14 +5,14 @@ open System.Text.Json.Serialization
 
 /// Provides the error types for a journal entry error.
 type NotImportedEntryErrorType =
-  | [<JsonPropertyNameAttribute "OTHER">] Other
-  | [<JsonPropertyNameAttribute "UNKNOWN_ACCOUNTING_ACCOUNT">] UnknownAccountingAccount
-  | [<JsonPropertyNameAttribute "UNKNOWN_ANALYTICAL_CODE">] UnknownAnalyticalCode
-  | [<JsonPropertyNameAttribute "UNKNOWN_CURRENCY">] UnknownCurrency
-  | [<JsonPropertyNameAttribute "UNKNOWN_EXPENSE_ACCOUNT">] UnknownExpenseAccount
-  | [<JsonPropertyNameAttribute "UNKNOWN_JOURNAL_CODE">] UnknownJournalCode
-  | [<JsonPropertyNameAttribute "UNKNOWN_THIRD_PARTY">] UnknownThirdParty
-  | [<JsonPropertyNameAttribute "UNKNOWN_VAT_ACCOUNT">] UnknownVatAccount
+  | [<JsonPropertyName "OTHER">] Other
+  | [<JsonPropertyName "UNKNOWN_ACCOUNTING_ACCOUNT">] UnknownAccountingAccount
+  | [<JsonPropertyName "UNKNOWN_ANALYTICAL_CODE">] UnknownAnalyticalCode
+  | [<JsonPropertyName "UNKNOWN_CURRENCY">] UnknownCurrency
+  | [<JsonPropertyName "UNKNOWN_EXPENSE_ACCOUNT">] UnknownExpenseAccount
+  | [<JsonPropertyName "UNKNOWN_JOURNAL_CODE">] UnknownJournalCode
+  | [<JsonPropertyName "UNKNOWN_THIRD_PARTY">] UnknownThirdParty
+  | [<JsonPropertyName "UNKNOWN_VAT_ACCOUNT">] UnknownVatAccount
 
 /// Describes an import error for a journal entry.
 type NotImportedEntryError = {

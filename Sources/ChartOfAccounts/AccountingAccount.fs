@@ -4,13 +4,13 @@ open System.Text.Json.Serialization
 
 /// Defines the type of an accounting account.
 type AccountingAccountType =
-  | [<JsonPropertyNameAttribute "Bank">] Bank
-  | [<JsonPropertyNameAttribute "Client">] Client
-  | [<JsonPropertyNameAttribute "Expense">] Expense
-  | [<JsonPropertyNameAttribute "Other">] Other
-  | [<JsonPropertyNameAttribute "Product">] Product
-  | [<JsonPropertyNameAttribute "Supplier">] Supplier
-  | [<JsonPropertyNameAttribute "Vat">] Vat
+  | [<JsonPropertyName "Bank">] Bank
+  | [<JsonPropertyName "Client">] Client
+  | [<JsonPropertyName "Expense">] Expense
+  | [<JsonPropertyName "Other">] Other
+  | [<JsonPropertyName "Product">] Product
+  | [<JsonPropertyName "Supplier">] Supplier
+  | [<JsonPropertyName "Vat">] Vat
 
 /// Represents an accounting account.
 type AccountingAccount =
