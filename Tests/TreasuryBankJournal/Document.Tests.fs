@@ -17,7 +17,7 @@ type DocumentTests() =
 
     document.DocumentIssueDate |> Should.be None
     document.DocumentReference |> Should.be (Some "INV-2025-0002")
-    document.DocumentType |> Should.be SUPPLIER_INVOICE
+    document.DocumentType |> Should.be SupplierInvoice
     document.ExternalEntityId |> Should.be None
     document.ExternalId |> Should.be (Some "37cfb760-8f09-4fc1-8269-18f92e6e90e4")
     document.OriginalDueDate |> Should.be (DateTime(2025, 12, 21))

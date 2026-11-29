@@ -35,4 +35,4 @@ type BankJournalEntryTests() =
     bankJournalEntry.Name |> Should.be "ACME Payment"
     bankJournalEntry.OriginalCurrency |> Should.be "EUR"
     bankJournalEntry.PaymentDate |> Should.be (DateTime(2024, 12, 24))
-    bankJournalEntry.Type |> Should.be BankJournalEntryType.BANK
+    bankJournalEntry.Type |> Should.be BankJournalEntryType.Bank

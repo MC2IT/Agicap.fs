@@ -4,15 +4,15 @@ open System.Collections.Generic
 open System.Globalization
 open System.Text.Json.Serialization
 
-///	TODO(Case of... cases!) The accounting account type.
+/// The accounting account type.
 type CounterpartAccountingAccountType =
-  | [<JsonPropertyNameAttribute "BANK">] BANK
-  | [<JsonPropertyNameAttribute "CLIENT">] CLIENT
-  | [<JsonPropertyNameAttribute "EXPENSE">] EXPENSE
-  | [<JsonPropertyNameAttribute "OTHER">] OTHER
-  | [<JsonPropertyNameAttribute "PRODUCT">] PRODUCT
-  | [<JsonPropertyNameAttribute "SUPPLIER">] SUPPLIER
-  | [<JsonPropertyNameAttribute "VAT">] VAT
+  | [<JsonPropertyNameAttribute "BANK">] Bank
+  | [<JsonPropertyNameAttribute "CLIENT">] Client
+  | [<JsonPropertyNameAttribute "EXPENSE">] Expense
+  | [<JsonPropertyNameAttribute "OTHER">] Other
+  | [<JsonPropertyNameAttribute "PRODUCT">] Product
+  | [<JsonPropertyNameAttribute "SUPPLIER">] Supplier
+  | [<JsonPropertyNameAttribute "VAT">] Vat
 
 /// Represents a counterpart in an Agicap treasury bank journal.
 type Counterpart =
@@ -82,7 +82,7 @@ type Counterpart =
   static member Default = {
     AccountingAccountExternalId = None
     AccountingAccountNumber = ""
-    AccountingAccountType = OTHER
+    AccountingAccountType = Other
     AccountingCurrency = None
     AnalyticalCodes = Dictionary<string, string>()
     CreditInAccountingCurrency = None

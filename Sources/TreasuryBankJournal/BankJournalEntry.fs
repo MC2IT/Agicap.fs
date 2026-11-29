@@ -4,10 +4,10 @@ open System
 open System.Globalization
 open System.Text.Json.Serialization
 
-///	TODO(Case of... cases!) Defines the type of a bank journal entry.
+/// Defines the type of a bank journal entry.
 type BankJournalEntryType =
-  | [<JsonPropertyNameAttribute "BANK">] BANK
-  | [<JsonPropertyNameAttribute "CASH_IN_TRANSIT">] CASH_IN_TRANSIT
+  | [<JsonPropertyNameAttribute "BANK">] Bank
+  | [<JsonPropertyNameAttribute "CASH_IN_TRANSIT">] CashInTransit
 
 /// Represents an entry of the Agicap treasury bank journal.
 type BankJournalEntry =
@@ -98,5 +98,5 @@ type BankJournalEntry =
     Name = ""
     OriginalCurrency = RegionInfo.CurrentRegion.ISOCurrencySymbol
     PaymentDate = DateTime.MinValue
-    Type = BANK
+    Type = Bank
   }

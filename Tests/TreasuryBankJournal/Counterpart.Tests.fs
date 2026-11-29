@@ -17,7 +17,7 @@ type CounterpartTests() =
 
     counterpart.AccountingAccountExternalId |> Should.be None
     counterpart.AccountingAccountNumber |> Should.be "140.0000"
-    counterpart.AccountingAccountType |> Should.be SUPPLIER
+    counterpart.AccountingAccountType |> Should.be Supplier
     counterpart.AccountingCurrency |> Should.be (Some "USD")
     counterpart.AnalyticalCodes |> Should.beSequence (dict ["Country", "FR"; "Project", "Marketing"])
     counterpart.CreditInAccountingCurrency |> Should.be None
@@ -25,7 +25,7 @@ type CounterpartTests() =
     counterpart.CustomFields |> Option.defaultValue [] |> _.Length |> Should.be 2
     counterpart.DebitInAccountingCurrency |> Should.be (Some 200_000m)
     counterpart.DebitInOriginalCurrency |> Should.be (Some 300_000m)
-    counterpart.Document |> Should.notBeNull
+    counterpart.Document |> Should.notBe None
     counterpart.ExchangeRate |> Should.be None
     counterpart.JournalCode |> Should.be (Some "SG1")
     counterpart.LinkedExportedEntry |> Should.be None

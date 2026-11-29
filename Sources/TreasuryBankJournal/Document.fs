@@ -3,19 +3,19 @@ namespace Mc2it.Agicap.TreasuryBankJournal
 open System
 open System.Text.Json.Serialization
 
-///	TODO(Case of... cases!) Defines the type of a document.
+/// Defines the type of a document.
 type DocumentType =
-  | [<JsonPropertyNameAttribute "CLIENT_CREDIT_NOTE">] CLIENT_CREDIT_NOTE
-  | [<JsonPropertyNameAttribute "CLIENT_INVOICE">] CLIENT_INVOICE
-  | [<JsonPropertyNameAttribute "CLIENT_QUOTE">] CLIENT_QUOTE
-  | [<JsonPropertyNameAttribute "OTHER">] OTHER
-  | [<JsonPropertyNameAttribute "PROFORMA_INVOICE">] PROFORMA_INVOICE
-  | [<JsonPropertyNameAttribute "PURCHASE_ORDER">] PURCHASE_ORDER
-  | [<JsonPropertyNameAttribute "SALES_ORDER">] SALES_ORDER
-  | [<JsonPropertyNameAttribute "SUPPLIER_CREDIT_NOTE">] SUPPLIER_CREDIT_NOTE
-  | [<JsonPropertyNameAttribute "SUPPLIER_INVOICE">] SUPPLIER_INVOICE
+  | [<JsonPropertyNameAttribute "CLIENT_CREDIT_NOTE">] ClientCreditNote
+  | [<JsonPropertyNameAttribute "CLIENT_INVOICE">] ClientInvoice
+  | [<JsonPropertyNameAttribute "CLIENT_QUOTE">] ClientQuote
+  | [<JsonPropertyNameAttribute "OTHER">] Other
+  | [<JsonPropertyNameAttribute "PROFORMA_INVOICE">] ProformaInvoice
+  | [<JsonPropertyNameAttribute "PURCHASE_ORDER">] PurchaseOrder
+  | [<JsonPropertyNameAttribute "SALES_ORDER">] SalesOrder
+  | [<JsonPropertyNameAttribute "SUPPLIER_CREDIT_NOTE">] SupplierCreditNote
+  | [<JsonPropertyNameAttribute "SUPPLIER_INVOICE">] SupplierInvoice
 
-///	Provides information about the document associated with a counterpart.
+/// Provides information about the document associated with a counterpart.
 type Document =
   {
     /// The document issue date.
@@ -44,7 +44,7 @@ type Document =
   static member Default = {
     DocumentIssueDate = None
     DocumentReference = None
-    DocumentType = OTHER
+    DocumentType = Other
     ExternalEntityId = None
     ExternalId = None
     OriginalDueDate = DateTime.MinValue
