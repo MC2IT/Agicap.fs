@@ -85,6 +85,10 @@
 		<Compile Include="Suppliers/Supplier.fs" />
 
 		<Compile Include="TreasuryBankJournal/CustomField.fs" />
+		<Compile Include="TreasuryBankJournal/Document.fs" />
 		<Compile Include="TreasuryBankJournal/LinkedEntry.fs" />
+		<Compile Include="TreasuryBankJournal/Counterpart.fs" />
+		<Compile Include="TreasuryBankJournal/BankJournalEntry.fs" />
+		<Compile Include="TreasuryBankJournal/BankJournalExport.fs" />
 	</ItemGroup>
 </Project>
