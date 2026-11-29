@@ -17,5 +17,5 @@ type PaymentMethod =
   | [<JsonPropertyNameAttribute "None">] None
   | [<JsonPropertyNameAttribute "Other">] Other
   | [<JsonPropertyNameAttribute "Paypal">] Paypal
-  | [<JsonPropertyNameAttribute "RIBA">] RIBA
+  | [<JsonPropertyNameAttribute "RIBA">] Riba
   | [<JsonPropertyNameAttribute "WireTransfer">] WireTransfer

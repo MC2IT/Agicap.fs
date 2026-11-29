@@ -14,7 +14,7 @@ type NotImportedEntryTests() =
     let guid = Guid.NewGuid()
     let notImportedEntry = {
       EntryAgicapUniqueId = guid
-      Errors = [{ ErrorMessage = Some "An error occurred."; ErrorType = NotImportedEntryErrorTypes.UnknownVatAccount }]
+      Errors = [{ ErrorMessage = Some "An error occurred."; ErrorType = UnknownVatAccount }]
     }
 
     let json = JsonSerializer.Serialize(notImportedEntry, JsonSerializerOptions.Web)
@@ -28,7 +28,7 @@ type NotImportedEntryErrorTests() =
 
   [<TestMethod>]
   member _.ToJson() =
-    let notImportedEntryError = { ErrorMessage = None; ErrorType = NotImportedEntryErrorTypes.UnknownCurrency }
+    let notImportedEntryError = { ErrorMessage = None; ErrorType = UnknownCurrency }
     let json = JsonSerializer.Serialize(notImportedEntryError, JsonSerializerOptions.Web)
     json |> Should.containString "\"errorType\":\"UNKNOWN_CURRENCY\""
     json |> Should.notContainString "\"errorMessage\""

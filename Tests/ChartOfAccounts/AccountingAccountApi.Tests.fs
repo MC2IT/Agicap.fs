@@ -19,7 +19,7 @@ type AccountingAccountApiTests() =
       AccountingAccount.Default with
         AccountingAccountName = $"MC2IT Development Department {Guid.NewGuid()}"
         AccountingAccountNumber = "99999999"
-        AccountingAccountType = Some Other
+        AccountingAccountType = Some AccountingAccountType.Other
     }]
 
     // It should create or update the specified accounting account.

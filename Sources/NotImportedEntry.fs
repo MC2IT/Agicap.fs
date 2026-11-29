@@ -4,39 +4,15 @@ open System
 open System.Text.Json.Serialization
 
 /// Provides the error types for a journal entry error.
-module NotImportedEntryErrorTypes =
-
-  /// Another type of error.
-  [<Literal>]
-  let Other = "OTHER"
-
-  /// The accounting account is unknown.
-  [<Literal>]
-  let UnknownAccountingAccount = "UNKNOWN_ACCOUNTING_ACCOUNT"
-
-  /// The analytical code is unknown.
-  [<Literal>]
-  let UnknownAnalyticalCode = "UNKNOWN_ANALYTICAL_CODE"
-
-  /// The currency is unknown.
-  [<Literal>]
-  let UnknownCurrency = "UNKNOWN_CURRENCY"
-
-  /// The expense account is unknown.
-  [<Literal>]
-  let UnknownExpenseAccount = "UNKNOWN_EXPENSE_ACCOUNT"
-
-  /// The journal code is unknown.
-  [<Literal>]
-  let UnknownJournalCode = "UNKNOWN_JOURNAL_CODE"
-
-  /// The third-party is unknown.
-  [<Literal>]
-  let UnknownThirdParty = "UNKNOWN_THIRD_PARTY"
-
-  /// The VAT account is unknown.
-  [<Literal>]
-  let UnknownVatAccount = "UNKNOWN_VAT_ACCOUNT"
+type NotImportedEntryErrorType =
+  | [<JsonPropertyNameAttribute "OTHER">] Other
+  | [<JsonPropertyNameAttribute "UNKNOWN_ACCOUNTING_ACCOUNT">] UnknownAccountingAccount
+  | [<JsonPropertyNameAttribute "UNKNOWN_ANALYTICAL_CODE">] UnknownAnalyticalCode
+  | [<JsonPropertyNameAttribute "UNKNOWN_CURRENCY">] UnknownCurrency
+  | [<JsonPropertyNameAttribute "UNKNOWN_EXPENSE_ACCOUNT">] UnknownExpenseAccount
+  | [<JsonPropertyNameAttribute "UNKNOWN_JOURNAL_CODE">] UnknownJournalCode
+  | [<JsonPropertyNameAttribute "UNKNOWN_THIRD_PARTY">] UnknownThirdParty
+  | [<JsonPropertyNameAttribute "UNKNOWN_VAT_ACCOUNT">] UnknownVatAccount
 
 /// Describes an import error for a journal entry.
 type NotImportedEntryError = {
@@ -46,7 +22,7 @@ type NotImportedEntryError = {
   ErrorMessage: string option
 
   /// The error type.
-  ErrorType: string
+  ErrorType: NotImportedEntryErrorType
 }
 
 /// Identifies a journal entry that was not imported in the client accounting system.
