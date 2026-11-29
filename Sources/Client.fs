@@ -73,7 +73,7 @@ type Client(credential: NetworkCredential) =
       let! cancellationToken = Async.CancellationToken
       use request = this.NewHttpRequest(HttpMethod.Post, "auth/v1/token", content = new FormUrlEncodedContent(content))
       use! response = httpClient.SendAsync(request, cancellationToken) |> Async.Await
-      do! Client.EnsureSuccessStatusCode response |> Async.ignore<HttpResponseMessage>
+      do! this.EnsureSuccessStatusCode response |> Async.ignore<HttpResponseMessage>
 
       let! oauthToken = response.Content.ReadFromJsonAsync<AccessToken> cancellationToken |> Async.Await
       accessToken <- nonNull oauthToken
@@ -95,13 +95,7 @@ type Client(credential: NetworkCredential) =
   /// Sends a `GET` request to the specified URI and returns the value that results from deserializing the response body as JSON.
   member internal this.AsyncGet<'T when 'T: not null and 'T: not struct>(requestUri: string, ?query: IDictionary<string, string option>): Async<HttpResult<'T>> = async {
     use request = this.NewHttpRequest(HttpMethod.Get, requestUri, ?query = query)
-    match! this.SendAsync request with
-    | Error ex -> return Error ex
-    | Ok disposable ->
-      use response = disposable
-      let! cancellationToken = Async.CancellationToken
-      let! content = response.Content.ReadFromJsonAsync<'T> cancellationToken |> Async.Await
-      return Ok (nonNull content)
+    return! this.SendAsync request |> this.AsyncReadContent<'T>
   }
 
   /// Sends a `PATCH` request to the specified URI containing the `value` serialized as JSON in the request body.
@@ -122,14 +116,19 @@ type Client(credential: NetworkCredential) =
     return! this.SendAsync request
   }
 
-  /// Releases any resources associated with this object.
-  member private _.Dispose(disposing: bool) =
-    if not disposed then
-      if disposing then httpClient.Dispose()
-      disposed <- true
+  /// Reads the HTTP content and returns the value that results from deserializing the content as JSON.
+  member internal _.AsyncReadContent<'T when 'T: not null and 'T: not struct>(response: Async<HttpResult<HttpResponseMessage>>): Async<HttpResult<'T>> = async {
+    match! response with
+    | Error ex -> return Error ex
+    | Ok disposable ->
+      use response = disposable
+      let! cancellationToken = Async.CancellationToken
+      let! content = response.Content.ReadFromJsonAsync<'T> cancellationToken |> Async.Await
+      return Ok (nonNull content)
+  }
 
   /// Raises an exception if the `HttpResponseMessage.IsSuccessStatusCode` property for the HTTP response is `false`.
-  static member private EnsureSuccessStatusCode(response: HttpResponseMessage): Async<HttpResponseMessage> = async {
+  member internal _.EnsureSuccessStatusCode(response: HttpResponseMessage): Async<HttpResponseMessage> = async {
     if response.IsSuccessStatusCode then
       return response
     else
@@ -152,6 +151,12 @@ type Client(credential: NetworkCredential) =
       return raise (HttpResponseException ($"{int response.StatusCode} {reasonPhrase}".TrimEnd(), response, ?problemDetails = problemDetails))
   }
 
+  /// Releases any resources associated with this object.
+  member private _.Dispose(disposing: bool) =
+    if not disposed then
+      if disposing then httpClient.Dispose()
+      disposed <- true
+
   /// Creates a new HTTP request.
   member private this.NewHttpRequest(method: HttpMethod, requestUri: string, ?query: IDictionary<string, string option>, ?content: HttpContent): HttpRequestMessage =
     let request = new HttpRequestMessage(method, Uri(this.BaseUrl, $"{requestUri}?{Client.NewQueryString(?parameters = query)}"))
@@ -165,7 +170,7 @@ type Client(credential: NetworkCredential) =
     match parameters with
     | None -> ()
     | Some collection ->
-      collection |> Seq.iter (fun param -> queryString.Add(param.Key, match param.Value with None -> null | Some value -> string value))
+      collection |> Seq.iter (fun param -> queryString.Add(param.Key, param.Value |> Option.map string |> Option.toObj))
 
     queryString
 
@@ -178,7 +183,7 @@ type Client(credential: NetworkCredential) =
     try
       let! cancellationToken = Async.CancellationToken
       let! response = httpClient.SendAsync(request, cancellationToken) |> Async.Await
-      do! Client.EnsureSuccessStatusCode response |> Async.ignore<HttpResponseMessage>
+      do! this.EnsureSuccessStatusCode response |> Async.ignore<HttpResponseMessage>
       return Ok response
     with
       :? HttpRequestException as ex -> return Error ex

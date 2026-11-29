@@ -2,7 +2,6 @@ namespace Mc2it.Agicap.ChartOfAccounts
 
 open Mc2it.Agicap
 open System
-open System.Net.Http.Json
 
 /// Manages the accounting accounts of the chart of accounts.
 type AccountingAccountApi(client: Client, entityId: int) =
@@ -14,13 +13,9 @@ type AccountingAccountApi(client: Client, entityId: int) =
   /// Returns metrics about the import of accounting accounts.
   member _.AsyncCreate(accountingAccounts: AccountingAccount seq, ?importId: Guid): Async<HttpResult<ImportResponse>> = async {
     let importId = defaultArg importId (Guid.CreateVersion7())
-    match! client.AsyncPost($"{requestUri}/import/{importId}", {| AccountingAccounts = accountingAccounts |}) with
-    | Error ex -> return Error ex
-    | Ok disposable ->
-      use response = disposable
-      let! cancellationToken = Async.CancellationToken
-      let! content = response.Content.ReadFromJsonAsync<ImportResponse> cancellationToken |> Async.Await
-      return Ok (nonNull content)
+    return!
+      client.AsyncPost($"{requestUri}/import/{importId}", {| AccountingAccounts = accountingAccounts |})
+      |> client.AsyncReadContent<ImportResponse>
   }
 
   /// Creates new accounting accounts and assigns the specified identifier to the import.
@@ -29,19 +24,19 @@ type AccountingAccountApi(client: Client, entityId: int) =
     this.AsyncCreate(accountingAccounts, ?importId = importId) |> Async.RunSynchronouslyImmediate
 
   /// Deletes the accounting accounts with the specified numbers.
-  member _.AsyncDelete(accountingAccountNumbers: string seq) = async {
-    do! client.AsyncPost($"{requestUri}/delete", {| AccountingAccountNumbers = accountingAccountNumbers |}) |> Async.ignore<HttpResult<_>>
+  member _.AsyncDelete(accountingAccountNumbers: string seq): Async<HttpResult<_>> = async {
+    return! client.AsyncPost($"{requestUri}/delete", {| AccountingAccountNumbers = accountingAccountNumbers |})
   }
 
   /// Deletes the accounting accounts with the specified numbers.
-  member this.Delete(accountingAccountNumbers: string seq) =
+  member this.Delete(accountingAccountNumbers: string seq): HttpResult<_> =
     this.AsyncDelete accountingAccountNumbers |> Async.RunSynchronouslyImmediate
 
   /// Deletes the specified accounting accounts.
-  member this.AsyncDelete(accountingAccounts: AccountingAccount seq) = async {
-    do! this.AsyncDelete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber))
+  member this.AsyncDelete(accountingAccounts: AccountingAccount seq): Async<HttpResult<_>> = async {
+    return! this.AsyncDelete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber))
   }
 
   /// Deletes the specified accounting accounts.
-  member this.Delete(accountingAccounts: AccountingAccount seq) =
+  member this.Delete(accountingAccounts: AccountingAccount seq): HttpResult<_> =
     this.AsyncDelete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber)) |> Async.RunSynchronouslyImmediate

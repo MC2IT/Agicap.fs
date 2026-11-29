@@ -17,7 +17,7 @@ type ExportApiTests() =
 	member _.MarkAsNotImported() => Assert.Inconclusive();
 
 	[<TestMethod>]
-	member _.Read() {
+	member _.Read() =
 		let bankJournalExport = api.Read(Guid("575d62e4-e965-49fd-9a2d-b53bb1ad5434"))
 		bankJournalExport.EntityName |> Should.be "MC2IT");
 		bankJournalExport.Entries.Count |> Should.be 5);

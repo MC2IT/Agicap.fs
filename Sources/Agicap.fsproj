@@ -64,6 +64,9 @@
 		<Compile Include="Payments/Beneficiary.fs" />
 		<Compile Include="Payments/SynchronizedBeneficiary.fs" />
 		<Compile Include="Payments/BeneficiarySynchronization.fs" />
+		<Compile Include="Payments/BeneficiarySynchronizationApi.fs" />
+		<Compile Include="Payments/BeneficiaryApi.fs" />
+		<!-- <Compile Include="Payments/PaymentApi.fs" /> -->
 
 		<Compile Include="PurchaseJournal/Typology.fs" />
 		<Compile Include="PurchaseJournal/AccountingLine.fs" />
