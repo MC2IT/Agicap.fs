@@ -32,4 +32,4 @@ type AccountingAccountApiTests() =
     importResponse.ImportSummary |> Option.map _.NotImportedCount |> Should.be (Some 0)
 
     // It should delete the specified accounting account.
-    api.Delete accountingAccounts
+    api.Delete accountingAccounts |> Result.isOk |> Should.beTrue

@@ -177,7 +177,7 @@ type Client(credential: NetworkCredential) =
   /// Sends an HTTP request message.
   /// Returns the received HTTP response message.
   member private this.SendAsync(request: HttpRequestMessage): Async<HttpResult<HttpResponseMessage>> = async {
-    if not this.IsAuthenticated then do! this.AsyncAuthenticate() |> Async.ignore<HttpResult<AccessToken>>
+    if not this.IsAuthenticated then do! this.AsyncAuthenticate() |> Async.ignore<HttpResult<_>>
     request.Headers.Authorization <- Headers.AuthenticationHeaderValue("Bearer", accessToken.Value)
 
     try

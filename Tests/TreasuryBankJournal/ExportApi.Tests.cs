@@ -27,9 +27,9 @@ type ExportApiTests() =
 		bankJournalEntry.AccountingCurrency |> Should.be "EUR");
 		bankJournalEntry.Causale |> Should.be None
 		bankJournalEntry.Counterparts.Count |> Should.be 1
-		bankJournalEntry.Counterparts.First().Name.ShouldStartWith("MC2IT");
+		bankJournalEntry.Counterparts.First().Name |> Should.startWith "MC2IT");
 		bankJournalEntry.EntryMemo |> Should.be None
-		bankJournalEntry.Name.ShouldStartWith("MC2IT");
+		bankJournalEntry.Name |> Should.startWith "MC2IT");
 		bankJournalEntry.OriginalCurrency |> Should.be "EUR");
 	}
 

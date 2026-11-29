@@ -12,12 +12,12 @@ type AccountingPurchaseApi(client: Client, entityId: int) =
   let requestUri = $"purchase-journal/v1/entities/{entityId}/accounting-purchases"
 
   /// Notifies Agicap that the specified purchase journal entries were not correctly imported in the client accounting system.
-  member _.AsyncMarkAsNotImported(entriesNotImported: NotImportedEntry seq) = async {
-    do! client.AsyncPost($"{requestUri}/exported/mark-as-not-imported", {| EntriesNotImported = entriesNotImported |}) |> Async.ignore<HttpResult<_>>
+  member _.AsyncMarkAsNotImported(entriesNotImported: NotImportedEntry seq): Async<HttpResult<_>> = async {
+    return! client.AsyncPost($"{requestUri}/exported/mark-as-not-imported", {| EntriesNotImported = entriesNotImported |})
   }
 
   /// Notifies Agicap that the specified purchase journal entries were not correctly imported in the client accounting system.
-  member this.MarkAsNotImported(entriesNotImported: NotImportedEntry seq) =
+  member this.MarkAsNotImported(entriesNotImported: NotImportedEntry seq): HttpResult<_> =
     this.AsyncMarkAsNotImported entriesNotImported |> Async.RunSynchronouslyImmediate
 
   /// Fetches the entries of the purchase journal.

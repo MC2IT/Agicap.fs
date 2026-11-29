@@ -24,7 +24,7 @@ type ClientTests() =
       accessToken.Type |> Should.be "Bearer"
       accessToken.Value |> Should.matchRegex (Regex @"^[A-Z\d]{64,}")
 
-    // It should throw an exception when the credentials are invalid.
+    // It should return an error when the credentials are invalid.
     use client = new Client("FooBar", "BazQux")
     Should.beTrue (client.Authenticate().IsError)
     Should.beFalse client.IsAuthenticated

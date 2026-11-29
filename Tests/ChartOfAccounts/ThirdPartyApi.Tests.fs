@@ -32,4 +32,4 @@ type ThirdPartyApiTests() =
     importResponse.ImportSummary |> Option.map _.NotImportedCount |> Should.be (Some 0)
 
     // It should delete the specified third-party.
-    api.Delete thirdParties
+    api.Delete thirdParties |> Result.isOk |> Should.beTrue
