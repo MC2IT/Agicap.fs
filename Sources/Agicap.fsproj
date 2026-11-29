@@ -75,8 +75,8 @@
 		<Compile Include="PurchaseJournal/PurchaseJournalApi.fs" />
 
 		<Compile Include="Organizations/Entity.fs" />
-		<Compile Include="Organizations/EntityApi.fs" />
 		<Compile Include="Organizations/Organization.fs" />
+		<Compile Include="Organizations/EntityApi.fs" />
 		<Compile Include="Organizations/OrganizationApi.fs" />
 
 		<Compile Include="Suppliers/Contact.fs" />
@@ -90,5 +90,7 @@
 		<Compile Include="TreasuryBankJournal/Counterpart.fs" />
 		<Compile Include="TreasuryBankJournal/BankJournalEntry.fs" />
 		<Compile Include="TreasuryBankJournal/BankJournalExport.fs" />
+		<Compile Include="TreasuryBankJournal/ExportApi.fs" />
+		<Compile Include="TreasuryBankJournal/TreasuryBankJournalApi.fs" />
 	</ItemGroup>
 </Project>

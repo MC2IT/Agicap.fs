@@ -24,10 +24,10 @@ type BeneficiarySynchronizationApi(client: Client, entityId: int) =
     this.AsyncCreate beneficiaries |> Async.RunSynchronouslyImmediate
 
   /// Fetches the synchronization report with the specified identifier.
-  member _.ReadAsync(syncId: Guid): Async<HttpResult<BeneficiarySynchronization>> = async {
+  member _.AsyncRead(syncId: Guid): Async<HttpResult<BeneficiarySynchronization>> = async {
     return! client.AsyncGet<BeneficiarySynchronization> $"{requestUri}/{syncId}"
   }
 
   /// Fetches the synchronization report with the specified identifier.
   member this.Read(syncId: Guid): HttpResult<BeneficiarySynchronization> =
-    this.ReadAsync syncId |> Async.RunSynchronouslyImmediate
+    this.AsyncRead syncId |> Async.RunSynchronouslyImmediate

@@ -33,10 +33,9 @@ type AccountingAccountApi(client: Client, entityId: int) =
     this.AsyncDelete accountingAccountNumbers |> Async.RunSynchronouslyImmediate
 
   /// Deletes the specified accounting accounts.
-  member this.AsyncDelete(accountingAccounts: AccountingAccount seq): Async<HttpResult<_>> = async {
-    return! this.AsyncDelete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber))
-  }
+  member this.AsyncDelete(accountingAccounts: AccountingAccount seq): Async<HttpResult<_>> =
+    this.AsyncDelete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber))
 
   /// Deletes the specified accounting accounts.
   member this.Delete(accountingAccounts: AccountingAccount seq): HttpResult<_> =
-    this.AsyncDelete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber)) |> Async.RunSynchronouslyImmediate
+    this.Delete(accountingAccounts |> Seq.map (fun accountingAccount -> accountingAccount.AccountingAccountNumber))

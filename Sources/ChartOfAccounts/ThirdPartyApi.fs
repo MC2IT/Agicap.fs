@@ -33,10 +33,9 @@ type ThirdPartyApi(client: Client, entityId: int) =
     this.AsyncDelete thirdPartyCodes |> Async.RunSynchronouslyImmediate
 
   /// Deletes the specified third-parties.
-  member this.AsyncDelete(thirdParties: ThirdParty seq): Async<HttpResult<_>> = async {
-    return! this.AsyncDelete(thirdParties |> Seq.map (fun thirdParty -> thirdParty.ThirdPartyCode))
-  }
+  member this.AsyncDelete(thirdParties: ThirdParty seq): Async<HttpResult<_>> =
+    this.AsyncDelete(thirdParties |> Seq.map (fun thirdParty -> thirdParty.ThirdPartyCode))
 
   /// Deletes the specified third-parties.
   member this.Delete(thirdParties: ThirdParty seq): HttpResult<_> =
-    this.AsyncDelete(thirdParties |> Seq.map (fun thirdParty -> thirdParty.ThirdPartyCode)) |> Async.RunSynchronouslyImmediate
+    this.Delete(thirdParties |> Seq.map (fun thirdParty -> thirdParty.ThirdPartyCode))

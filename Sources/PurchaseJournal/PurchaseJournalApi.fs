@@ -13,5 +13,5 @@ type PurchaseJournalApi(client: Client) =
 module PurchaseJournalApi =
   type Client with
 
-    /// Provides access to the chart of accounts.
+    /// Provides access to the purchase journal.
     member this.PurchaseJournal = PurchaseJournalApi this

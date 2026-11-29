@@ -7,7 +7,7 @@ type Pagination() =
   let mutable currentPageItemsCount = 0
   let mutable currentPageNumber = 1
   let mutable pagesCount = 0
-  let mutable pageSize = 1
+  let mutable pageSize = 100
   let mutable totalItemsCount = 0
 
   /// The number of items of the current page.

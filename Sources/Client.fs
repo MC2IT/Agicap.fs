@@ -44,12 +44,6 @@ type Client(credential: NetworkCredential) =
   /// Value indicating whether this client is authenticated.
   member _.IsAuthenticated = not accessToken.HasExpired
 
-  /// Provides access to the payments.
-  // public Payments.PaymentApi Payments => Api this
-
-  /// Provides access to the treasury bank journal.
-  // public TreasuryBankJournal.TreasuryBankJournalApi TreasuryBankJournal => Api this
-
   /// The user agent string to use when making requests.
   member val UserAgent = $".NET/{Environment.Version} | Mc2it.Agicap.FSharp/{version.ToString 3}" with get, set
 

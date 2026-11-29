@@ -45,7 +45,7 @@ type BeneficiaryApi(client: Client, entityId: int) =
 
   /// Deletes the specified beneficiary.
   member this.Delete(beneficiary: Beneficiary): HttpResult<_> =
-    this.AsyncDelete beneficiary.Id |> Async.RunSynchronouslyImmediate
+    this.Delete beneficiary.Id
 
   /// Deletes all beneficiaries.
   member _.AsyncDeleteAll(): Async<HttpResult<_>> = async {
