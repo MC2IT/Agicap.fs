@@ -74,7 +74,7 @@ type ExportApi(client: Client, entityId: int) =
     let queryString = dict [
       "after", after |> Option.map _.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture)
       "before", before |> Option.map _.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture)
-      "size", size |> Option.map string
+      "size", size |> Option.orElse (Some 100) |> Option.map string
     ]
 
     return! client.AsyncGet<CursorPaginatedList<BankJournalExportSummary>>($"{requestUri}/exports", queryString)

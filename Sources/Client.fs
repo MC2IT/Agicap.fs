@@ -164,7 +164,9 @@ type Client(credential: NetworkCredential) =
     match parameters with
     | None -> ()
     | Some collection ->
-      collection |> Seq.iter (fun param -> queryString.Add(param.Key, param.Value |> Option.map string |> Option.toObj))
+      collection
+      |> Seq.filter _.Value.IsSome
+      |> Seq.iter (fun param -> queryString.Add(param.Key, Option.get param.Value))
 
     queryString
 
