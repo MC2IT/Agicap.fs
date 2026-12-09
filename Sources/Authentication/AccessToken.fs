@@ -19,21 +19,21 @@ type AccessToken() =
   member val Scopes: string list = [] with get, set
 
   /// The token type.
-  [<JsonPropertyName("token_type")>]
+  [<JsonPropertyName "token_type">]
   member val Type = "Bearer" with get, set
 
   /// The token value.
-  [<JsonPropertyName("access_token")>]
+  [<JsonPropertyName "access_token">]
   member val Value = "" with get, set
 
   /// The number of seconds when this token will expire.
-  [<JsonInclude; JsonPropertyName("expires_in")>]
+  [<JsonInclude; JsonPropertyName "expires_in">]
   member internal this.ExpiresIn
     with get() = int (this.ExpiresOn - DateTime.Now).TotalSeconds
     and set(value: int) = this.ExpiresOn <- DateTime.Now.AddSeconds value
 
   /// The OAuth scopes.
-  [<JsonInclude; JsonPropertyName("scope")>]
+  [<JsonInclude; JsonPropertyName "scope">]
   member internal this.Scope
     with get() = this.Scopes |> String.concat " "
     and set(value: string) =
